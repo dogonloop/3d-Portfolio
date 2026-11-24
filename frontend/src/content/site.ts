@@ -1,17 +1,30 @@
 export const site = {
   name: "Sahiljeet Singh Kalsi",
-  role: "Full-Stack Engineer",
+  role: "Product Engineer",
+  discipline: "Full-stack",
   experienceYears: "1.5+ years",
+  location: "New Delhi, India",
+  timezone: "Asia/Kolkata",
+  now: {
+    title: "Product Engineer",
+    company: "EyeSetu",
+    href: "https://eyesetu.in",
+  },
   tagline: "I take products from 0 to 1, then make them cheap to run at scale.",
-  bio: "Full-stack engineer working across Node.js, NestJS, TypeScript, PostgreSQL, Redis, and AWS. I've cut cloud infrastructure costs by 40% through query and network optimization, and shipped multiple products end-to-end, from backend to deployment, often leaning on AI tooling to move faster.",
-  pillars: [
-    { title: "Scale & Cost", proof: "40% lower cloud cost, 32→4 core footprint" },
-    { title: "0→1 Builder", proof: "Ships full-stack + AI products end-to-end" },
+  bio: "Sole engineer at EyeSetu, owning the product end to end: apps, backend, CRM and DevOps. Before that, I scaled an EdTech platform for 100,000+ users at Newral.",
+  /** Numbers from production work, rendered as a spec table in the hero. `→` is drawn in the accent. */
+  metrics: [
+    { value: "2m → 30s", label: "to book a consult", where: "EyeSetu" },
+    { value: "+70–80%", label: "traffic, on-page SEO", where: "EyeSetu" },
+    { value: "~50%", label: "patient reply rate", where: "EyeSetu" },
+    { value: "99% → 25%", label: "backend CPU", where: "Newral" },
+    { value: "6h → 30m", label: "video transcode", where: "Newral" },
+    { value: "−40%", label: "cloud infra cost", where: "Newral" },
+    { value: "32 → 4", label: "cores of compute", where: "Newral" },
+    { value: "GCP → AWS", label: "9 services migrated", where: "Newral" },
   ],
-  currentRoles:
-    "Senior Full-Stack Developer at Newral - Build scalable backend systems, infrastructure, and distributed services for production applications serving 100,000+ concurrent users.",
   openTo:
-    "Open to software engineering opportunities involving distributed systems, infrastructure, and scalable application development.",
+    "Happy to talk about backend performance, product engineering, or a problem you're stuck on.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sahiljeet.dev",
   email: "sahiljeetsinghkalsi@gmail.com",
   resumeUrl: "/resume.pdf",
@@ -23,4 +36,3 @@ export const site = {
     cal: "https://cal.com/syntaxpath",
   },
 };
-

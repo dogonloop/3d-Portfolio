@@ -1,22 +1,35 @@
 import { skillGroups } from "@/content/skills";
-import Pill from "@/components/ui/Pill";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function SkillsSection() {
   return (
-    <section id="skills" className="mt-16 scroll-mt-10">
-      <h2 className="font-serif text-2xl font-semibold text-text">Skills</h2>
-      <div className="mt-6 flex flex-col gap-5">
+    <section id="skills" className="mt-20 scroll-mt-10">
+      <SectionHeading index="03" title="Toolkit" />
+
+      <dl className="mt-4">
         {skillGroups.map((group) => (
-          <div key={group.category}>
-            <p className="text-sm font-medium text-text">{group.category}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <Pill key={item} name={item} />
+          <div
+            key={group.category}
+            className="grid gap-x-6 gap-y-1 border-b border-border py-3.5 last:border-b-0 sm:grid-cols-[9.5rem_1fr]"
+          >
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-text-muted sm:pt-0.5">
+              {group.category}
+            </dt>
+            <dd className="text-sm leading-relaxed text-text">
+              {group.items.map((item, i) => (
+                <span key={item}>
+                  {i > 0 && (
+                    <span aria-hidden="true" className="mx-2 text-border">
+                      /
+                    </span>
+                  )}
+                  {item}
+                </span>
               ))}
-            </div>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

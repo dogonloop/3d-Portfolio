@@ -5,76 +5,39 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Languages & Frameworks",
-    items: [
-      "TypeScript",
-      "JavaScript",
-      "Node.js",
-      "NestJS",
-      "Express",
-      "React",
-      "Next.js",
-      "Python",
-    ],
+    category: "Languages",
+    items: ["TypeScript", "JavaScript", "Python", "SQL"],
   },
   {
-    category: "Databases & ORMs",
-    items: ["PostgreSQL", "MongoDB", "Redis", "Prisma", "TypeORM"],
+    category: "Backend",
+    items: ["Node.js", "NestJS", "Express", "REST", "WebSockets", "BullMQ"],
   },
   {
-    category: "UI",
-    items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    category: "Frontend & mobile",
+    items: ["React", "Next.js", "Flutter", "React Native", "Tailwind CSS", "Framer Motion"],
   },
   {
-    category: "Infrastructure & Cloud",
-    items: ["AWS", "GCP", "Docker"],
+    category: "Data",
+    items: ["MongoDB", "PostgreSQL", "Redis", "Prisma", "TypeORM"],
   },
   {
-    category: "DevOps",
-    items: [
-      "Git",
-      "GitHub Actions",
-      "CI/CD pipelines",
-      "Monitoring",
-      "Production deployment",
-    ],
+    category: "Cloud & DevOps",
+    items: ["AWS", "GCP", "Docker", "Jenkins", "GitHub Actions", "Play Store & App Store releases"],
   },
   {
-    category: "Realtime & Media",
-    items: [
-      "Redis",
-      "BullMQ",
-      "WebRTC",
-      "Video transcoding",
-      "DRM",
-      "Batching & queues",
-      "Caching",
-    ],
+    category: "Media & realtime",
+    items: ["FFmpeg transcoding", "DRM", "WebRTC", "Queues & batching", "Caching"],
   },
   {
-    category: "Storage",
-    items: ["AWS S3", "Appwrite", "GCP Storage", "Cloudinary"],
+    category: "Integrations",
+    items: ["WhatsApp Business API", "Razorpay", "Stripe", "UPI", "S3", "Cloudinary"],
   },
   {
-    category: "Payments",
-    items: ["Razorpay", "Stripe"],
-  },
-  {
-    category: "Monitoring",
+    category: "Observability",
     items: ["Prometheus", "Grafana"],
   },
   {
-    category: "Design & Productivity",
-    items: ["Figma", "Canva", "Notion"],
-  },
-  {
-    category: "AI Tools",
-    items: [
-      "GitHub Copilot",
-      "Claude Code",
-      "Antigravity",
-      "Cursor",
-      "Custom AI agents",
-    ],
+    category: "AI tooling",
+    items: ["Claude Code", "Cursor", "GitHub Copilot", "Antigravity", "Custom agents"],
   },
 ];

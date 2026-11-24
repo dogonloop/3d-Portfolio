@@ -39,7 +39,10 @@ export const metadata: Metadata = {
   publisher: site.name,
   keywords: [
     "Sahiljeet Singh Kalsi",
+    "Product Engineer",
     "Full-Stack Engineer",
+    "EyeSetu",
+    "React Native",
     "Backend Developer",
     "Distributed Systems",
     "Cloud Optimization",

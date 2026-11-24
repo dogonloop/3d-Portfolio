@@ -4,10 +4,10 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 const sections = [
-  { id: "intro", label: "Intro" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "intro", label: "Intro", index: "00" },
+  { id: "experience", label: "Experience", index: "01" },
+  { id: "projects", label: "Projects", index: "02" },
+  { id: "skills", label: "Toolkit", index: "03" },
 ];
 
 const ACTIVATION_OFFSET = 140;
@@ -51,26 +51,43 @@ export default function SectionNav() {
     };
   }, []);
 
+  const linkClass = (active: boolean) =>
+    `group flex items-center gap-3 text-sm transition-colors ${
+      active ? "text-text" : "text-text-muted hover:text-text"
+    }`;
+  const rule = (active: boolean) =>
+    `hidden h-px transition-all duration-300 md:block ${
+      active ? "w-8 bg-accent" : "w-3 bg-border group-hover:w-5 group-hover:bg-text-muted"
+    }`;
+
   return (
-    <nav className="flex flex-row flex-wrap gap-x-4 gap-y-2 md:flex-col md:flex-nowrap md:gap-2.5">
-      {sections.map((section) => (
-        <a
-          key={section.id}
-          href={`#${section.id}`}
-          className={`text-sm transition-colors ${
-            activeId === section.id
-              ? "font-medium text-accent"
-              : "text-text-muted hover:text-text"
-          }`}
-        >
-          {section.label}
-        </a>
-      ))}
-      <Link
-        href="/blog"
-        className="text-sm text-text-muted transition-colors hover:text-text"
-      >
-        Blog
+    <nav
+      aria-label="Sections"
+      className="flex flex-row flex-wrap gap-x-5 gap-y-2 md:flex-col md:flex-nowrap md:gap-2.5"
+    >
+      {sections.map((section) => {
+        const active = activeId === section.id;
+        return (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            aria-current={active ? "location" : undefined}
+            className={linkClass(active)}
+          >
+            <span aria-hidden="true" className={rule(active)} />
+            <span
+              className={`font-mono text-[11px] tabular-nums ${active ? "text-accent" : ""}`}
+            >
+              {section.index}
+            </span>
+            {section.label}
+          </a>
+        );
+      })}
+      <Link href="/blog" className={linkClass(false)}>
+        <span aria-hidden="true" className={rule(false)} />
+        <span className="font-mono text-[11px] tabular-nums">04</span>
+        Writing
       </Link>
     </nav>
   );
