@@ -55,7 +55,7 @@ export const experiences: Experience[] = [
   {
     id: 1,
     company: "Newral",
-    blurb: "EdTech: Competishun (JEE/NEET prep) and the Synapse creator platform.",
+    blurb: "EdTech: Competishun (JEE/NEET prep) and the Synappses creator platform.",
     logo: "/assets/newral.svg",
     location: "Noida, Uttar Pradesh · On-site",
     duration: "Sep 2025 - Sep 2026",
@@ -64,7 +64,7 @@ export const experiences: Experience[] = [
         title: "Software Engineer",
         duration: "Jan 2026 - Sep 2026",
         summary:
-          "Owned full-stack delivery on Competishun and Synapse, from query performance and infrastructure cost to the features users see.",
+          "Owned full-stack delivery on Competishun and Synappses, from query performance and infrastructure cost to the features users see.",
         groups: [
           {
             label: "Competishun",
@@ -75,11 +75,11 @@ export const experiences: Experience[] = [
               "Rebuilt the FFmpeg-based video transcoding pipeline, cutting processing time from **6 hours → under 30 minutes**.",
               "Cut cloud infrastructure cost by **40%** by optimizing SQL queries and consolidating cross-service network calls onto a single network path, shrinking compute footprint from **32 cores → 4**.",
               "Led the migration of **9** microservices from GCP to AWS, improving scalability, reliability, and cost efficiency.",
-              "Resolved critical production issues across multiple microservices, leading to a **~90%** reduction in app crashes.",
+              "Rewrote the whole student flow end to end, which lifted student retention by **40%+**.",
             ],
           },
           {
-            label: "Synapse",
+            label: "Synappses",
             href: "https://synappses.in",
             description:
               "Multi-tenant platform for creators and EdTech businesses to sell courses and products and engage their audience. Currently onboarding pilot clients.",

@@ -1,23 +1,17 @@
-import ThemeToggle from "@/components/theme/ThemeToggle";
-import Sidebar from "@/components/profile/Sidebar";
-import Header from "@/components/profile/Header";
-import ExperienceSection from "@/components/profile/ExperienceSection";
-import ProjectsSection from "@/components/profile/ProjectsSection";
-import SkillsSection from "@/components/profile/SkillsSection";
-import Footer from "@/components/layout/Footer";
+import ComicDefs from "@/components/comic/ComicDefs";
+import ComicIntro from "@/components/comic/ComicIntro";
+import Magazine from "@/components/magazine/Magazine";
+import { getPosts } from "@/lib/posts";
+import { getContributions } from "@/lib/github";
+import { site } from "@/content/site";
 
-export default function Home() {
+export default async function Home() {
+  const [latest, grind] = await Promise.all([getPosts(1, 3), getContributions(site.socials.github.split("/").pop() ?? "")]);
   return (
-    <div className="mx-auto flex max-w-4xl flex-col gap-10 px-6 pb-24 md:flex-row">
-      <ThemeToggle />
-      <Sidebar />
-      <main className="min-w-0 flex-1">
-        <Header />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <Footer />
-      </main>
+    <div className="gow">
+      <ComicDefs />
+      <ComicIntro />
+      <Magazine posts={latest?.blogs ?? null} grind={grind} />
     </div>
   );
 }

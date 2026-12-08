@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { ownProjects } from "@/content/projects";
 import ImageLightbox from "@/components/common/ImageLightbox";
+import ComicDefs from "@/components/comic/ComicDefs";
+import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 
 export function generateStaticParams() {
   return ownProjects.map((project) => ({ slug: project.slug }));
@@ -62,7 +64,12 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <div className="mx-auto max-w-2xl px-6 pb-24 pt-16 sm:pt-20">
+    <div className="gow">
+      <ComicDefs portrait={false} />
+      <div className="wrap">
+        <MagHead />
+      </div>
+    <div className="mx-auto max-w-2xl px-6 pb-12 pt-12">
       <Link
         href="/#projects"
         className="text-sm text-text-muted transition-colors hover:text-accent"
@@ -81,7 +88,7 @@ export default async function ProjectPage({
               className="object-contain"
             />
           </span>
-          <h1 className="font-serif text-2xl font-semibold text-text sm:text-3xl">
+          <h1 className="slab text-4xl sm:text-5xl">
             {project.title}
           </h1>
         </div>
@@ -95,7 +102,7 @@ export default async function ProjectPage({
             href={project.href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-full border border-accent bg-accent px-3.5 py-1.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+            className="gbtn y inline-flex items-center gap-1 whitespace-nowrap"
           >
             Visit live site
             <svg
@@ -130,7 +137,7 @@ export default async function ProjectPage({
             controls
             preload="metadata"
             poster={project.video.poster}
-            className="mt-10 w-full rounded-xl border border-border shadow-sm"
+            className="mt-10 w-full border-4 border-[#17130f] shadow-[8px_8px_0_#17130f]"
           >
             <source src={project.video.src} type="video/mp4" />
           </video>
@@ -146,7 +153,7 @@ export default async function ProjectPage({
                     src={shot.src}
                     alt={shot.caption ?? ""}
                     loading="lazy"
-                    className="w-full cursor-zoom-in rounded-xl border border-border object-cover shadow-sm"
+                    className="w-full cursor-zoom-in border-4 border-[#17130f] object-cover shadow-[8px_8px_0_#17130f]"
                   />
                   {shot.caption && (
                     <figcaption className="mt-2 text-sm text-text-muted">
@@ -159,6 +166,10 @@ export default async function ProjectPage({
           </ImageLightbox>
         )}
       </article>
+    </div>
+      <div className="wrap">
+        <Colophon />
+      </div>
     </div>
   );
 }
