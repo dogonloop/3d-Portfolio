@@ -51,7 +51,7 @@ const DEFS = `<defs>
   <clipPath id="c7"><rect x="20" y="2460" width="1160" height="420"/></clipPath>
   <clipPath id="cbadge"><rect x="938" y="1058" width="86" height="94"/></clipPath>
   <clipPath id="cbrowser"><rect x="757" y="318" width="142" height="78"/></clipPath>
-  <clipPath id="cq"><rect width="320" height="140"/></clipPath>
+  <clipPath id="cq"><rect width="320" height="102"/></clipPath>
   <path id="cloud" d="M0 50a28 28 0 0 1 28-34a36 36 0 0 1 66 6a26 26 0 0 1 8 50H10a20 20 0 0 1-10-22z"/>
 </defs>`;
 
@@ -337,18 +337,19 @@ const P5 = `<g class="p5"><g clip-path="url(#c5)">
 </g>${border(20, 1840, 740, 600)}</g>`;
 
 const card = (cls: string, y: number, img: string, label: string, labelW: number) =>
-  `<g class="qcard ${cls}" transform="translate(820 ${y})"><g clip-path="url(#cq)"><image href="${img}" width="320" height="140" preserveAspectRatio="xMidYMid slice"/><rect width="320" height="140" fill="url(#dK)" opacity=".14"/></g><rect width="320" height="140" fill="none" stroke="${INK}" stroke-width="5"/><rect x="10" y="102" width="${labelW}" height="28" fill="#f6c445" stroke="${INK}" stroke-width="3"/><text class="t" x="18" y="123" font-size="20">${label}</text></g>`;
+  `<g class="qcard ${cls}" transform="translate(820 ${y})"><g clip-path="url(#cq)"><image href="${img}" width="320" height="102" preserveAspectRatio="xMidYMid slice"/><rect width="320" height="102" fill="url(#dK)" opacity=".14"/></g><rect width="320" height="102" fill="none" stroke="${INK}" stroke-width="5"/><rect x="10" y="67" width="${labelW}" height="28" fill="#f6c445" stroke="${INK}" stroke-width="3"/><text class="t" x="18" y="88" font-size="20">${label}</text></g>`;
 
 /* 6 · side quests */
 const P6 = `<g class="p6"><g clip-path="url(#c6)">
   ${dots(780, 1840, 400, 600, "#d7263d", "dR", 1)}
   ${box(800, 1860, 360, 74)}
   ${line("p6a", 816, 1892, 27, "AFTER HOURS:")}
-  ${line("p6b", 816, 1922, 27, "THREE SIDE QUESTS.")}
+  ${line("p6b", 816, 1922, 27, "FOUR SIDE QUESTS.")}
   ${card("q1", 1952, "/projects/makevideosmall/cover.png", "MAKE VIDEO SMALL", 196)}
-  ${card("q2", 2110, "/projects/ciphersprint/cover.png", "CIPHERSPRINT", 150)}
-  ${card("q3", 2268, "/projects/gaberina/cover.png", "GABERINA", 118)}
-  <g class="sticker" transform="translate(1086 2262) rotate(10)">
+  ${card("q2", 2070, "/projects/ciphersprint/cover.png", "CIPHERSPRINT", 150)}
+  ${card("q3", 2188, "/projects/gaberina/cover.png", "GABERINA", 118)}
+  ${card("q4", 2306, "/projects/seomaxxing/cover.png", "SEOMAXXING", 140)}
+  <g class="sticker" transform="translate(1086 2188) rotate(10)">
     <polygon points="0,-52 13,-30 38,-38 32,-13 54,0 32,13 38,38 13,30 0,52 -13,30 -38,38 -32,13 -54,0 -32,-13 -38,-38 -13,-30" fill="#fff" stroke="${INK}" stroke-width="3"/>
     <text class="t" y="-4" text-anchor="middle" font-size="13" fill="#d7263d">YES, THE</text><text class="t" y="12" text-anchor="middle" font-size="13" fill="#d7263d">PERFUME SITE!</text>
   </g>

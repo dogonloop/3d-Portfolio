@@ -30,6 +30,7 @@ function ink(text: string): ReactNode {
 }
 
 const KIND: Record<string, string> = {
+  seomaxxing: "OPEN SOURCE · MCP",
   "make-video-small": "DESKTOP APP",
   ciphersprint: "WEB APP",
   gaberina: "E-COMMERCE",
@@ -53,12 +54,12 @@ const STORY = [
 
 export default function Magazine({ posts, grind }: { posts: Post[] | null; grind: Contributions | null }) {
   return (
-    <main id="issue">
+    <main id="issue" tabIndex={-1}>
       <HalftoneTrail />
       <div className="wrap" id="cover">
         <header className="mast">
           <h1>
-            Ghost
+            Ghost{" "}
             <br />
             Of Web
           </h1>
@@ -82,16 +83,16 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
               <small>Sole engineer at EyeSetu, owning the whole product, end to end.</small>
             </p>
             <p>
-              <span>FROM A CLASSROOM TO PRODUCTION</span>
+              <a href="#story"><span>FROM A CLASSROOM TO PRODUCTION</span></a>
               <small>Top 100 in the university, a 9.16 CGPA, and a perfume site.</small>
             </p>
             <p>
-              <span>THE FULL FILE</span>
+              <a href="#file"><span>THE FULL FILE</span></a>
               <small>Every job, every win, in detail. Page 06.</small>
             </p>
             <p>
-              <span>3 SIDE QUESTS + THE COLUMNS</span>
-              <small>A video compressor, a typing arena, a perfume house, and the blog.</small>
+              <a href="#features"><span>{ownProjects.length} SIDE QUESTS + THE COLUMNS</span></a>
+              <small>New this issue, SEOMAXXING. An SEO check before you ship.</small>
             </p>
             <p>
               <span>PLUS: DOODLE ON THIS PAGE</span>
@@ -152,7 +153,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
               <div>
                 <div className="xp-logo">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={exp.logo} alt={`${exp.company} logo`} />
+                  <img width={84} height={84} src={exp.logo} alt={`${exp.company} logo`} />
                 </div>
                 <div className="xp-when">{exp.duration.toUpperCase().replace(" - ", " — ")}</div>
                 <div className="xp-where">{exp.location}</div>
@@ -233,20 +234,22 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           <p className="deck">Things built after hours, because they had to exist.</p>
           <div className="features">
             {ownProjects.map((p) => (
-              <article className="feat" key={p.slug}>
+              <article className="feat" key={p.slug} id={p.slug}>
                 <div className="shot">
                   <span className="tag">{KIND[p.slug] ?? "PROJECT"}</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.cover} alt={`${p.title} screenshot`} loading="lazy" />
+                  <img src={p.cover} alt={`${p.title} cover`} width={1200} height={630} loading="lazy" />
                 </div>
                 <div className="body">
-                  <span className="title">{p.title}</span>
+                  {p.repository && <span className="debut">NEW THIS ISSUE</span>}
+                  <h3 className="title">{p.title}</h3>
                   <p>{p.summary}</p>
                   <div className="tags">{p.tags.map((t) => t.name).join(" · ")}</div>
                   <div className="links">
                     <a href={p.href} target="_blank" rel="noreferrer">
                       LIVE ↗
                     </a>
+                    {p.repository && <a href={p.repository} target="_blank" rel="noreferrer">GITHUB ↗</a>}
                     <Link href={`/projects/${p.slug}`}>THE FULL STORY →</Link>
                   </div>
                 </div>

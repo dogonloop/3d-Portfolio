@@ -6,6 +6,7 @@ import { site } from "@/content/site";
 import "react-toastify/dist/ReactToastify.css";
 import "./globals.css";
 import "./comic.css";
+import "./press.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,11 +36,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: `Ghost of Web | ${site.name} — ${site.role}`,
     template: `%s | ${site.name}`,
   },
   description: site.bio,
-  applicationName: `${site.name} Portfolio`,
+  applicationName: "Ghost of Web",
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
@@ -68,12 +69,12 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.role}`,
     description: site.bio,
     url: site.url,
-    siteName: `${site.name} Portfolio`,
+    siteName: "Ghost of Web",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og-default.png",
+        url: "/comic/issue-one.png",
         width: 1200,
         height: 630,
         alt: `${site.name} — ${site.role}`,
@@ -85,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.bio,
-    images: ["/og-default.png"],
+    images: ["/comic/issue-one.png"],
     creator: site.socials.twitterHandle || "@ghostofweb",
   },
   robots: {

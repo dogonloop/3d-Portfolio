@@ -1,30 +1,21 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { ownProjects } from "@/content/projects";
+import { getPosts } from "@/lib/posts";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url;
-
-  const projectRoutes: MetadataRoute.Sitemap = ownProjects.map((project) => ({
-    url: `${base}/projects/${project.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
-  return [
-    {
-      url: base,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${base}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.8,
-    },
-    ...projectRoutes,
-  ];
+  const urls = new Set([base + "/", base + "/blog"]);
+  for (const project of ownProjects) urls.add(base + "/projects/" + project.slug);
+  let page = 1;
+  while (true) {
+    const posts = await getPosts(page, 30);
+    if (!posts?.blogs?.length) break;
+    for (const post of posts.blogs) urls.add(base + "/blog/" + encodeURIComponent(post.slug));
+    if (page >= posts.totalPages || !posts.totalPages) break;
+    page++;
+  }
+  return Array.from(urls, url => ({ url }));
 }

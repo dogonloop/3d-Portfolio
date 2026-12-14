@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { ownProjects } from "@/content/projects";
 import ImageLightbox from "@/components/common/ImageLightbox";
+import LinkedData, { author } from "@/components/magazine/LinkedData";
 import ComicDefs from "@/components/comic/ComicDefs";
 import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 
@@ -65,14 +66,20 @@ export default async function ProjectPage({
 
   return (
     <div className="gow">
+      <LinkedData value={{
+        "@type": project.repository ? "SoftwareSourceCode" : "CreativeWork",
+        name: project.title, description: project.desc, author,
+        url: site.url + "/projects/" + project.slug, image: site.url + project.cover,
+        sameAs: project.href, codeRepository: project.repository,
+      }} />
       <ComicDefs portrait={false} />
       <div className="wrap">
         <MagHead />
       </div>
-    <div className="mx-auto max-w-2xl px-6 pb-12 pt-12">
+    <div className="project-story mx-auto max-w-3xl px-6 pb-12 pt-12">
       <Link
-        href="/#projects"
-        className="text-sm text-text-muted transition-colors hover:text-accent"
+        href="/#features"
+        className="comic"
       >
         ← Back to projects
       </Link>
@@ -120,11 +127,16 @@ export default async function ProjectPage({
             </svg>
           </a>
 
+          {project.repository && (
+            <a href={project.repository} target="_blank" rel="noreferrer" className="gbtn">
+              GitHub ↗
+            </a>
+          )}
           <div className="flex flex-wrap gap-2">
             {project.tags.map((tag) => (
               <span
                 key={tag.id}
-                className="rounded-full border border-border bg-bg-elevated px-2.5 py-0.5 text-xs text-text-muted"
+                className="project-tag"
               >
                 {tag.name}
               </span>
@@ -151,6 +163,8 @@ export default async function ProjectPage({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
                     alt={shot.caption ?? ""}
                     loading="lazy"
                     className="w-full cursor-zoom-in border-4 border-[#17130f] object-cover shadow-[8px_8px_0_#17130f]"

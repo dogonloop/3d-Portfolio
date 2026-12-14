@@ -5,6 +5,8 @@ import sanitizeHtml from "sanitize-html";
 import { site } from "@/content/site";
 import { toHttps, secureContentImages, excerptOf } from "@/lib/blog";
 import ImageLightbox from "@/components/common/ImageLightbox";
+import LinkedData, { author } from "@/components/magazine/LinkedData";
+import { blogArt } from "@/content/blogArt";
 import ComicDefs from "@/components/comic/ComicDefs";
 import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 import { getPost, formatDate, readMinutes } from "@/lib/posts";
@@ -68,6 +70,18 @@ export default async function BlogPostPage({
   const cover = toHttps(blog.coverImage);
   const safeContent = sanitizeHtml(secureContentImages(blog.content), {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "h1", "h2", "span", "u"]),
+    transformTags: {
+      h1: "h2",
+      img: (tagName, attrs) => {
+        const image = blogArt(attrs.src ?? "");
+        if (image) {
+          attrs.width = String(image.width);
+          attrs.height = String(image.height);
+          if (!attrs.alt && image.alt) attrs.alt = image.alt;
+        }
+        return { tagName, attribs: attrs };
+      },
+    },
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
       img: ["src", "alt", "width", "height"],
@@ -78,6 +92,12 @@ export default async function BlogPostPage({
 
   return (
     <div className="gow">
+      <LinkedData value={{
+        "@type": "BlogPosting", headline: blog.title, datePublished: blog.createdAt,
+        author: blog.author?.name && blog.author.name !== site.name
+          ? { "@type": "Person", name: blog.author.name } : author,
+        url: site.url + "/blog/" + slug, image: cover,
+      }} />
       <ComicDefs portrait={false} />
       <div className="wrap">
         <MagHead />
@@ -95,7 +115,7 @@ export default async function BlogPostPage({
             {cover && (
               <div className="cover">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={cover} alt="" />
+                <img {...blogArt(cover)} src={cover} alt="" />
               </div>
             )}
             {blog.tags?.length > 0 && (

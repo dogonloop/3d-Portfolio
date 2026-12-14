@@ -25,12 +25,12 @@ export const site = {
   ],
   openTo:
     "Happy to talk about backend performance, product engineering, or a problem you're stuck on.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sahiljeet.dev",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ghostofweb.vercel.app",
   email: "sahiljeetsinghkalsi@gmail.com",
   resumeUrl: "/resume.pdf",
   socials: {
     github: "https://github.com/ghostofweb",
-    linkedin: "https://www.linkedin.com/in/sahiljeet-singh-kalsi-085844244/",
+    linkedin: "https://www.linkedin.com/in/sahiljeet-singh/",
     twitter: "https://x.com/ghostofweb",
     twitterHandle: "@ghostofweb",
     cal: "https://cal.com/syntaxpath",

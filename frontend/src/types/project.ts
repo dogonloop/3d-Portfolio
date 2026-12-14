@@ -5,6 +5,8 @@ export interface ProjectTag {
 }
 
 export interface ProjectShot {
+  width: number;
+  height: number;
   src: string;
   caption?: string;
 }
@@ -20,6 +22,7 @@ export interface Project {
   desc: string;
   summary: string;
   href: string;
+  repository?: string;
   logo: string;
   cover: string;
   tags: ProjectTag[];

@@ -1,6 +1,9 @@
 import { COMIC_PAGE } from "./comicPage";
 import DogSeal from "./DogSeal";
 import ComicStage from "./ComicStage";
+import PressScenery from "./PressScenery";
+
+const chapters = ["Cover", "College", "First build", "First jobs", "Newral", "EyeSetu", "Projects", "Finale"];
 
 /**
  * The scroll comic: a closed comic book. Scrolling opens the cover on its spine,
@@ -10,9 +13,11 @@ export default function ComicIntro() {
   return (
     <>
       <a className="gow-skip" href="#issue">
-        SKIP TO THE ISSUE →
+        Skip to portfolio
       </a>
       <section id="intro" aria-label="Comic: the story of Sahiljeet Singh Kalsi, from college to now">
+        <PressScenery />
+        <div className="press-byline"><span>New Delhi</span> <b>Independent Press</b></div>
         <div id="pagewrap">
           <svg
             id="page"
@@ -39,12 +44,13 @@ export default function ComicIntro() {
               <div className="cc-art">
                 <DogSeal id="seal-cover" className="cc-seal" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/comic/me.svg" alt="" />
-                <div className="cc-burst">THE ORIGIN STORY!</div>
+                <img src="/comic/me.svg" width="685" height="715" fetchPriority="high" alt="Comic portrait of Sahiljeet Singh Kalsi" />
+                <div className="cc-burst"><span>The origin<br/>story!</span></div>
               </div>
               <div className="cc-bottom">
                 STARRING <b>SAHILJEET SINGH KALSI</b> · PRODUCT ENGINEER
               </div>
+              <button className="cc-open" type="button" data-advance aria-label="Open the comic" />
               <div className="cc-shade" aria-hidden="true" />
             </div>
             <div className="cc-inside" aria-hidden="true">
@@ -63,10 +69,18 @@ export default function ComicIntro() {
             </div>
           </div>
         </div>
-        <div className="cc-hint">SCROLL TO OPEN ↓</div>
+        <button className="cc-hint" type="button" data-advance>Scroll or click to open</button>
+        <nav className="press-rail" aria-label="Comic chapters">
+          {chapters.map((label, i) => (
+            <button key={label} data-chapter={i} aria-label={label} title={label} type="button">
+              <span>{i ? i : "★"}</span><strong>{label}</strong>
+            </button>
+          ))}
+          <button type="button" data-advance aria-label="Next chapter" title="Next chapter">▶</button>
+        </nav>
       </section>
       <noscript>
-        <style>{`#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
+        <style>{`#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.press-scene,.press-rail,.press-byline,.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
       </noscript>
       <ComicStage />
     </>

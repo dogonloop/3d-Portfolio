@@ -138,8 +138,8 @@
 .doodle-bar { position: relative; z-index: 45; align-items: center; }
 .doodle-hint { font: 18px var(--font-comic); letter-spacing: 1px; background: var(--ink); color: var(--yel); padding: 4px 10px; }
 .inks { display: flex; gap: 6px; }
-.ink { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); padding: 0; }
-.ink.picked { outline: 3px solid var(--yel); outline-offset: 2px; }
+.inks .ink { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); padding: 0; }
+.inks .ink.picked { outline: 3px solid var(--yel); outline-offset: 2px; }
 .gbtn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--ink); }
 .trail { position: fixed; inset: 0; pointer-events: none; z-index: 50; mix-blend-mode: multiply; }
 
@@ -152,7 +152,7 @@
 
 section.mag { padding: 76px 0 6px; scroll-margin-top: 50px; }
 .kicker { font: 18px var(--font-comic); color: var(--red); letter-spacing: 2px; }
-h2.hd { font: clamp(38px, 6vw, 68px)/0.95 var(--font-slab); margin: 6px 0 10px; text-shadow: 3px 3px 0 var(--cyan); }
+h1.hd, h2.hd { font: clamp(38px, 6vw, 68px)/0.95 var(--font-slab); margin: 6px 0 10px; text-shadow: 3px 3px 0 var(--cyan); }
 .deck { font: italic 21px/1.4 var(--font-news); max-width: 740px; margin: 0 0 30px; }
 
 /* the grind: a year of commits as a print heatmap */

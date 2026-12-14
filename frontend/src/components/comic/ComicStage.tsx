@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { SHOTS } from "./comicPage";
 
-const SEEN_KEY = "gow:seenIntro";
 /** Where the reader was when they left the homepage (restored on the way back). */
 const RETURN_KEY = "gow:return";
 type Shot = keyof typeof SHOTS;
@@ -40,14 +39,24 @@ export default function ComicStage() {
     const issueTop = () => issue.getBoundingClientRect().top + window.scrollY;
     const onSkip = (e: MouseEvent) => {
       e.preventDefault();
-      localStorage.setItem(SEEN_KEY, "1");
       jumpTo(issueTop());
+      issue.focus({ preventScroll: true });
     };
     skip?.addEventListener("click", onSkip);
 
     if (reduce) {
       intro.classList.add("static");
-      return () => skip?.removeEventListener("click", onSkip);
+      const observer = new IntersectionObserver(([entry]) => {
+        if (skip) skip.hidden = !entry.isIntersecting;
+      }, { rootMargin: "-4px 0px 0px" });
+      observer.observe(intro);
+      const replay = () => jumpTo(0);
+      window.addEventListener("gow:replay", replay);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("gow:replay", replay);
+        skip?.removeEventListener("click", onSkip);
+      };
     }
 
     gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
@@ -56,7 +65,7 @@ export default function ComicStage() {
       const [x, y, w, h] = SHOTS[k];
       const W = window.innerWidth;
       const H = window.innerHeight;
-      const s = Math.min(W / w, H / h) * 0.92;
+      const s = Math.min(W / w, (H - 104) / h) * (W < 700 ? 0.96 : 0.94);
       return axis === "s" ? s : axis === "x" ? W / 2 - (x + w / 2) * s : H / 2 - (y + h / 2) * s;
     };
     const at = (k: Shot) => ({ scale: cam(k, "s"), x: cam(k, "x"), y: cam(k, "y") });
@@ -102,10 +111,9 @@ export default function ComicStage() {
         scrollTrigger: {
           trigger: intro,
           pin: true,
-          scrub: 0.7,
-          end: "+=2200%",
+          scrub: 0.32,
+          end: () => "+=" + Math.round(Math.max(620, window.innerHeight) * 13),
           invalidateOnRefresh: true,
-          onLeave: () => localStorage.setItem(SEEN_KEY, "1"),
         },
       }));
       const move = (k: Shot, d = 1) => tl.to(page, { ...at(k), duration: d });
@@ -115,13 +123,20 @@ export default function ComicStage() {
       // then the reader dives from the first page into the first panel
       tl.fromTo(wrap, { clipPath: bookClip }, { clipPath: bookClip, duration: 0.01 })
         .fromTo(page, { scale: inBook("s"), x: inBook("x"), y: inBook("y") }, { scale: inBook("s"), x: inBook("x"), y: inBook("y"), duration: 0.01 }, "<")
-        .to(".cc-hint", { autoAlpha: 0, duration: 0.2 })
+        .to(".cc-hint, .press-byline, .cc-open", { autoAlpha: 0, duration: 0.24 })
+        .to("#ccover", { rotation: 0, duration: 0.52, ease: "power2.out" }, "<")
+        .fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 0.06 })
+        .to(".press-clouds", { yPercent: 100, duration: 1.6 }, "<")
+        .to(".press-streaks", { scale: 1.6, opacity: 0, duration: 1.4 }, "<")
+        .to(".press-rays", { scale: 1.4, rotation: 12, opacity: 0.2, duration: 1.6 }, "<")
         .to(".cc-flip", { rotationY: -180, duration: 1.3, ease: "power1.inOut" }, "<")
         .to(".cc-shade", { opacity: 1, duration: 0.65, ease: "power1.in" }, "<")
         .to(".cc-inside", { autoAlpha: 0, duration: 0.4 })
+        .to(".press-rail", { autoAlpha: 1, y: 0, duration: 0.42 }, "<")
         .to(wrap, { clipPath: "inset(0px 0px 0px 0px)", duration: 1.1, ease: "power2.inOut" }, "<")
         .to(page, { ...at("p1a"), duration: 1.1, ease: "power2.inOut" }, "<");
 
+      tl.addLabel("chapter1");
       // 1 · 2022 — frame 1: the building; 2: top 100; 3: graduation stamp; 4: caps in the air
       tl.to(q(".p1 .ink"), { drawSVG: "100%", duration: 0.6 }).to(...say(".p1a"));
       hold();
@@ -135,6 +150,7 @@ export default function ComicStage() {
       hold();
 
       // 2 · second year — 1: night; 2: the perfume idea; 3: building it; 4: never logged off
+      tl.addLabel("chapter2", "+=1.1");
       move("p2", 1.1).to(q(".p2 .ink"), { drawSVG: "100%", duration: 0.6 }, "<.4").to(...say(".p2a"));
       hold();
       tl.to(q(".thought"), { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }).to(...say(".p2b"));
@@ -154,6 +170,7 @@ export default function ComicStage() {
       hold();
 
       // 3 · first gigs — 1: phones; 2: the apps run; 3: the trophy; 4: the crowd
+      tl.addLabel("chapter3", "+=1.1");
       move("p3l", 1.1).to(q(".p3 .ink"), { drawSVG: "100%", duration: 0.6 }, "<.4")
         .from(q(".phone1"), { y: "+=340", rotation: "-=24", duration: 0.5, ease: "back.out(1.4)" })
         .from(q(".phone2"), { y: "+=340", rotation: "+=24", duration: 0.5, ease: "back.out(1.4)" }, "<.12")
@@ -172,6 +189,7 @@ export default function ComicStage() {
       hold();
 
       // 4 · Newral — badge, promotion, then five pieces of work
+      tl.addLabel("chapter4", "+=1.1");
       move("p4h", 1.1).to(q(".p4 .ink"), { drawSVG: "100%", duration: 0.8, stagger: 0.04 }, "<.4").to(...say(".p4a")).to(...say(".p4b"));
       hold();
       tl.to(q(".promo-stamp"), slam).to(q(".role-old"), { opacity: 0.3, duration: 0.2 }, "<.2").to(...say(".p4c"));
@@ -210,6 +228,7 @@ export default function ComicStage() {
       hold();
 
       // 5 · EyeSetu — 1: now; 2: the apps; 3: a booking lands; 4: the CRM ships
+      tl.addLabel("chapter5", "+=1.1");
       move("p5", 1.2).to(q(".p5 .ink"), { drawSVG: "100%", duration: 0.6 }, "<.4").to(...say(".p5a"));
       hold();
       tl.from(q(".ph"), { y: "+=300", stagger: 0.12, duration: 0.5, ease: "back.out(1.3)" }).to(...say(".p5b"));
@@ -222,15 +241,17 @@ export default function ComicStage() {
       hold();
 
       // 6 · side quests, one per frame
+      tl.addLabel("chapter6", "+=1.1");
       move("p6", 1.1).to(q(".p6 .ink"), { drawSVG: "100%", duration: 0.6 }, "<.4").to(...say(".p6a")).to(...say(".p6b"));
-      (["q1", "q2", "q3"] as const).forEach((c, i) => {
-        tl.from(q(`.${c}`), { x: "+=440", rotation: [10, -8, 12][i], duration: 0.55, ease: "back.out(1.2)" });
+      (["q1", "q2", "q3", "q4"] as const).forEach((c, i) => {
+        tl.from(q(`.${c}`), { x: "+=440", rotation: [10, -8, 12, -6][i], duration: 0.55, ease: "back.out(1.2)" });
         hold(0.3);
       });
       tl.to(q(".sticker"), { opacity: 1, duration: 0.01 }).from(q(".sticker"), { scale: 0, duration: 0.35, ease: "back.out(3)" }, "<");
       hold();
 
       // 7 · to be continued
+      tl.addLabel("chapter7", "+=1.1");
       move("p7", 1.2).to(q(".p7 .ink"), { drawSVG: "100%", duration: 0.6 }, "<.4")
         .to(q(".tbc"), { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(2)" });
       hold(0.3);
@@ -246,6 +267,60 @@ export default function ComicStage() {
       // the dog lives in a shared <symbol> outside #intro, so query the whole document
       gsap.to(document.querySelectorAll(".dog-tail"), { rotation: 22, svgOrigin: "48 37", repeat: -1, yoyo: true, duration: 0.32 });
     }, intro);
+
+    // Chapter positions follow the real frame timings, including timeline revisions.
+    const reel = timeline!;
+    const stops = [0, ...Array.from({length: 7}, (_, i) => reel.labels["chapter" + (i + 1)])];
+    const buttons = Array.from(intro.querySelectorAll<HTMLButtonElement>("[data-chapter]"));
+    const controls = intro.querySelectorAll<HTMLButtonElement>("[data-advance],[data-chapter]");
+    let selected = -1;
+    let travel: gsap.core.Tween | undefined;
+    const paint = () => {
+      const t = reel.time();
+      let current = 0;
+      for (let i = 1; i < stops.length; i++) if (t >= stops[i] - .4) current = i;
+      if (current === selected) return;
+      selected = current;
+      intro.dataset.plate = String(current);
+      buttons.forEach((b,i) => {
+        if (i === current) b.setAttribute("aria-current","step");
+        else b.removeAttribute("aria-current");
+      });
+    };
+    reel.eventCallback("onUpdate",paint);
+    paint();
+    const stopTravel = () => { travel?.kill(); };
+    const navigate = (event: Event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      const index = button.hasAttribute("data-advance") ? selected + 1 : Number(button.dataset.chapter);
+      const st = reel.scrollTrigger;
+      if (!st) return;
+      stopTravel();
+      if (index >= stops.length) {
+        jumpTo(issueTop());
+        issue.focus({ preventScroll: true });
+        return;
+      }
+      const time = index === 0 ? 0 : Math.min(reel.duration(), stops[index] + (index === 6 ? 4.6 : 1.2));
+      const y = st.start + (st.end - st.start) * time / reel.duration();
+      // Animate only the page turn. A cross-chapter jump must not flash all the intermediate panels.
+      if (window.scrollY < 5 && index === 1) {
+        const position={ y:window.scrollY };
+        travel = gsap.to(position, {
+          y, duration: 1.35, ease: "power1.inOut", onUpdate: () => jumpTo(position.y),
+          onComplete: () => {
+            if (event instanceof MouseEvent && !event.detail) buttons[1]?.focus({ preventScroll: true });
+          },
+        });
+      } else jumpTo(y);
+      if (event instanceof MouseEvent && !event.detail) {
+        (index ? buttons[index] : intro.querySelector<HTMLButtonElement>(".cc-hint"))?.focus({preventScroll:true});
+      }
+    };
+    controls.forEach(b => b.addEventListener("click",navigate));
+    window.addEventListener("wheel",stopTravel,{passive:true});
+    window.addEventListener("touchstart",stopTravel,{passive:true});
+    skip?.addEventListener("click",stopTravel);
 
     // every comic Sahil in the panels blinks now and then (the cover portrait blinks on its own)
     const people = Array.from(page.querySelectorAll<SVGGElement>(".me"));
@@ -263,20 +338,17 @@ export default function ComicStage() {
     blinkTimer = setTimeout(blink, 1500);
 
     // Coming back to the homepage: return to where the reader left, or to the section a
-    // link points at (e.g. /#file from the blog), or, for anyone who has already seen
-    // the comic, straight to the issue. First visits start at the cover.
+    // link points at. Fresh visits always start at the cover.
     ScrollTrigger.refresh();
-    const hash = decodeURIComponent(window.location.hash.slice(1));
+    const hash = window.location.hash.slice(1);
     const target = hash && hash !== "intro" ? document.getElementById(hash) : null;
     const saved = sessionStorage.getItem(RETURN_KEY);
     sessionStorage.removeItem(RETURN_KEY);
-    const returnTo = target
+    const returnTo = hash === "intro" ? 0 : target
       ? target.getBoundingClientRect().top + window.scrollY - 56
       : saved !== null
         ? Number(saved)
-        : localStorage.getItem(SEEN_KEY)
-          ? issueTop()
-          : null;
+        : null;
     let restoreFrame = 0;
     if (returnTo !== null) {
       jumpTo(returnTo);
@@ -291,31 +363,45 @@ export default function ComicStage() {
       if (!a) return;
       const url = new URL(a.href, window.location.href);
       const samePage = url.origin === window.location.origin && url.pathname === window.location.pathname;
-      if (!samePage) remember();
+      if (!samePage && !a.target && url.origin === location.origin) remember();
     };
     const onReplay = () => {
-      localStorage.removeItem(SEEN_KEY);
       sessionStorage.removeItem(RETURN_KEY);
       jumpTo(0);
+      intro.querySelector<HTMLButtonElement>(".cc-hint")?.focus({ preventScroll: true });
     };
+    // A pinned element's native fragment position is the end of its spacer.
+    const onHashChange = () => { if (location.hash === "#intro") onReplay(); };
+    window.addEventListener("hashchange", onHashChange);
     document.addEventListener("click", onLinkClick, true);
     window.addEventListener("pagehide", remember);
     window.addEventListener("gow:replay", onReplay);
 
     // the skip button only matters while the comic is on screen
+    const toggleSkip = (visible: boolean) => {
+      if (skip) gsap.to(skip, { autoAlpha: visible ? 1 : 0, duration: 0.2, overwrite: true });
+    };
     const skipToggle = ScrollTrigger.create({
       trigger: issue,
       start: "top 85%",
-      onEnter: () => gsap.to(".gow-skip", { autoAlpha: 0, duration: 0.2 }),
-      onLeaveBack: () => gsap.to(".gow-skip", { autoAlpha: 1, duration: 0.2 }),
+      onEnter: () => toggleSkip(false),
+      onLeaveBack: () => toggleSkip(true),
     });
+    toggleSkip(window.scrollY < skipToggle.start);
 
     return () => {
       cancelAnimationFrame(restoreFrame);
+      window.removeEventListener("hashchange", onHashChange);
       document.removeEventListener("click", onLinkClick, true);
       window.removeEventListener("pagehide", remember);
       window.removeEventListener("gow:replay", onReplay);
       clearTimeout(blinkTimer);
+      stopTravel();
+      controls.forEach(b => b.removeEventListener("click",navigate));
+      window.removeEventListener("wheel",stopTravel);
+      window.removeEventListener("touchstart",stopTravel);
+      skip?.removeEventListener("click",stopTravel);
+      reel.eventCallback("onUpdate",null);
       skipToggle.kill();
       ctx.revert();
       skip?.removeEventListener("click", onSkip);
