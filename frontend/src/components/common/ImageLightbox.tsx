@@ -17,7 +17,7 @@ export default function ImageLightbox({
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       if (target.tagName === "IMG") {
-        setActiveSrc((target as HTMLImageElement).src);
+        setActiveSrc(target.dataset.original || (target as HTMLImageElement).src);
       }
     };
 

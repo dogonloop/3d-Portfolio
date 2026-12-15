@@ -6,7 +6,7 @@ export const author = {
   name: site.name,
   url: site.url,
   jobTitle: site.role,
-  sameAs: [site.socials.github, site.socials.linkedin, site.socials.twitter],
+  sameAs: [site.socials.github, site.socials.linkedin, site.socials.twitter, site.socials.instagram],
 };
 
 export default function LinkedData({ value }: { value: Record<string, unknown> }) {

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { ownProjects } from "@/content/projects";
@@ -160,14 +160,15 @@ export default async function ProjectPage({
             <div className="mt-10 flex flex-col gap-8">
               {project.shots.map((shot) => (
                 <figure key={shot.src}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
+                    sizes="(min-width: 768px) 720px, 95vw"
+                    data-original={shot.src}
                     src={shot.src}
                     width={shot.width}
                     height={shot.height}
                     alt={shot.caption ?? ""}
                     loading="lazy"
-                    className="w-full cursor-zoom-in border-4 border-[#17130f] object-cover shadow-[8px_8px_0_#17130f]"
+                    className="w-full h-auto cursor-zoom-in border-4 border-[#17130f] object-cover shadow-[8px_8px_0_#17130f]"
                   />
                   {shot.caption && (
                     <figcaption className="mt-2 text-sm text-text-muted">

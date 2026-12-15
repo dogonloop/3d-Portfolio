@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { site } from "@/content/site";
@@ -237,8 +238,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
               <article className="feat" key={p.slug} id={p.slug}>
                 <div className="shot">
                   <span className="tag">{KIND[p.slug] ?? "PROJECT"}</span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.cover} alt={`${p.title} cover`} width={1200} height={630} loading="lazy" />
+                  <Image sizes="(min-width: 900px) 560px, 95vw" src={p.cover} alt={`${p.title} cover`} width={1200} height={630} loading="lazy" />
                 </div>
                 <div className="body">
                   {p.repository && <span className="debut">NEW THIS ISSUE</span>}
@@ -365,7 +365,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
             </a>
             <a className="dir" href={site.socials.linkedin} target="_blank" rel="noreferrer">
               <small>LINKEDIN ↗</small>
-              <span>in/sahiljeet-singh-kalsi</span>
+              <span>in/sahiljeet-singh</span>
               <em>Work history, in the corporate format.</em>
             </a>
             <a className="dir" href={site.socials.github} target="_blank" rel="noreferrer">
@@ -377,6 +377,11 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
               <small>X ↗</small>
               <span>{site.socials.twitterHandle}</span>
               <em>Short thoughts, shipped often.</em>
+            </a>
+            <a className="dir" href={site.socials.instagram} target="_blank" rel="noreferrer">
+              <small>INSTAGRAM ↗</small>
+              <span>@sahiljwet_kk</span>
+              <em>Off the clock.</em>
             </a>
             <a className="dir" href={site.resumeUrl}>
               <small>RESUME ↓</small>
