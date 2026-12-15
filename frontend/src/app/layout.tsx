@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Ghost of Web | ${site.name} — ${site.role}`,
+    default: `${site.name} — ${site.role} | Ghost of Web`,
     template: `%s | ${site.name}`,
   },
   description: site.bio,
@@ -45,7 +45,8 @@ export const metadata: Metadata = {
   creator: site.name,
   publisher: site.name,
   keywords: [
-    "Sahiljeet Singh Kalsi",
+    site.name,
+    ...site.alternateNames,
     "Product Engineer",
     "Full-Stack Engineer",
     "EyeSetu",

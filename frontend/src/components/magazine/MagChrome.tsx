@@ -24,7 +24,7 @@ export function Colophon() {
     <footer className="gow-foot">
       <span className="imprint">
         <DogSeal id="seal-foot" top="A DOG WITH" bottom="HEADPHONES PRODUCTION" />
-        A Dog With Headphones production · © {new Date().getFullYear()} Ghost Of Web
+        A Dog With Headphones production · © {new Date().getFullYear()} <Link href="/">{site.name}</Link>
       </span>
       <span>
         Inspired by Madvillain&apos;s <i>All Caps</i> (MF DOOM &amp; Madlib) · Printed in New Delhi

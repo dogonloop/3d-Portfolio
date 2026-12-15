@@ -10,7 +10,22 @@ export default async function Home() {
   const [latest, grind] = await Promise.all([getPosts(1, 3), getContributions(site.socials.github.split("/").pop() ?? "")]);
   return (
     <div className="gow">
-      <LinkedData value={author} />
+      <LinkedData value={{
+        "@type": "ProfilePage",
+        "@id": site.url + "/#profile",
+        url: site.url + "/",
+        name: site.name + " — " + site.role,
+        description: site.bio,
+        mainEntity: author,
+        isPartOf: { "@id": site.url + "/#website" },
+      }} />
+      <LinkedData value={{
+        "@type": "WebSite",
+        "@id": site.url + "/#website",
+        name: "Ghost of Web",
+        url: site.url + "/",
+        author: { "@id": author["@id"] },
+      }} />
       <ComicDefs />
       <ComicIntro />
       <Magazine posts={latest?.blogs ?? null} grind={grind} />

@@ -102,12 +102,13 @@
 /* ---------------- magazine ---------------- */
 .gow .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 .mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; border-bottom: 6px solid var(--ink); padding: 40px 0 8px; }
-.mast h1 { font: clamp(52px, 9.5vw, 120px)/0.86 var(--font-slab); margin: 0; color: var(--red); -webkit-text-stroke: 3px var(--ink); text-shadow: 6px 6px 0 var(--ink); }
+.mast .mast-title { font: clamp(52px, 9.5vw, 120px)/0.86 var(--font-slab); margin: 0; color: var(--red); -webkit-text-stroke: 3px var(--ink); text-shadow: 6px 6px 0 var(--ink); }
 .mast-side { display: flex; align-items: flex-end; gap: 14px; }
 .mast-seal { width: 96px; transform: rotate(-6deg); }
 .issue { font: 18px/1.1 var(--font-comic); text-align: right; border: 3px solid var(--ink); padding: 6px 10px; background: #fff; }
 .issue b { font-size: 30px; display: block; color: var(--red); font-weight: 400; }
-.strap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 600 13px var(--font-news); text-transform: uppercase; letter-spacing: 2px; padding: 6px 0; border-bottom: 2px solid var(--ink); }
+.strap h1 { margin: 0; font: inherit; font-size: 17px; text-transform: none; letter-spacing: 1px; }
+.strap { align-items: center; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 600 13px var(--font-news); text-transform: uppercase; letter-spacing: 2px; padding: 6px 0; border-bottom: 2px solid var(--ink); }
 .spread { display: grid; grid-template-columns: 1fr 1.15fr; gap: 32px; margin-top: 28px; align-items: center; }
 .lines p { font: 30px/1 var(--font-comic); margin: 0 0 18px; }
 .lines p span { background: var(--yel); padding: 0 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

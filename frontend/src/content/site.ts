@@ -1,5 +1,6 @@
 export const site = {
   name: "Sahiljeet Singh Kalsi",
+  alternateNames: ["Sahiljeet Singh", "Sahiljeet"],
   role: "Product Engineer",
   discipline: "Full-stack",
   experienceYears: "1.5+ years",
@@ -11,7 +12,7 @@ export const site = {
     href: "https://eyesetu.in",
   },
   tagline: "I take products from 0 to 1, then make them cheap to run at scale.",
-  bio: "Sole engineer at EyeSetu, owning the product end to end: apps, backend, CRM and DevOps. Before that, I scaled an EdTech platform for 100,000+ users at Newral.",
+  bio: "Sahiljeet Singh Kalsi is a product engineer in New Delhi. Explore his work at EyeSetu, try CipherSprint and read his notes on video compression and backend systems.",
   /** Numbers from production work, rendered as a spec table in the hero. `→` is drawn in the accent. */
   metrics: [
     { value: "2m → 30s", label: "to book a consult", where: "EyeSetu" },

@@ -59,11 +59,11 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
       <HalftoneTrail />
       <div className="wrap" id="cover">
         <header className="mast">
-          <h1>
+          <div className="mast-title">
             Ghost{" "}
             <br />
             Of Web
-          </h1>
+          </div>
           <div className="mast-side">
             <DogSeal id="seal-mast" className="mast-seal" />
             <div className="issue">
@@ -74,7 +74,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           </div>
         </header>
         <div className="strap">
-          <span>The engineering monthly of {site.name}</span>
+          <h1>{site.name}</h1>
           <span>Product Engineer · New Delhi</span>
         </div>
         <div className="spread">
@@ -126,7 +126,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
         <section className="mag" id="story">
           <div className="kicker">PAGE 04 · ORIGINS</div>
           <h2 className="hd">The Story So Far</h2>
-          <p className="deck">From a BCA classroom in New Delhi to owning a whole product, one panel at a time.</p>
+          <p className="deck">I’m Sahiljeet. I started with a perfume website in college. Today I build the apps and backend at EyeSetu.</p>
           <div className="strip">
             {STORY.map((s) => (
               <div className="frame" key={s.title}>
