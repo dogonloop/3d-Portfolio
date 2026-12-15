@@ -18,7 +18,7 @@ export default function HeroPortrait() {
   const [pats, setPats] = useState<number | null>(null);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/mascot/pats`, { signal: AbortSignal.timeout(5000) })
+    fetch("/api/mascot/pats", { signal: AbortSignal.timeout(5000) })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => j?.success && setPats(j.data.count))
       .catch(() => {});
