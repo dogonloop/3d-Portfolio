@@ -30,7 +30,7 @@ export const site = {
   resumeUrl: "/resume.pdf",
   socials: {
     github: "https://github.com/ghostofweb",
-    instagram: "https://www.instagram.com/sahiljwet_kk/",
+    instagram: "https://www.instagram.com/sahiljeet_kk/",
     linkedin: "https://www.linkedin.com/in/sahiljeet-singh/",
     twitter: "https://x.com/ghostofweb",
     twitterHandle: "@ghostofweb",

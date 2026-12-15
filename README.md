@@ -1,6 +1,6 @@
 # Ghost of Web
 
-[Portfolio](https://ghostofweb.com/) · [Résumé](https://ghostofweb.com/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sahiljeet-singh/) · [Instagram](https://www.instagram.com/sahiljwet_kk/)
+[Portfolio](https://ghostofweb.com/) · [Résumé](https://ghostofweb.com/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sahiljeet-singh/) · [Instagram](https://www.instagram.com/sahiljeet_kk/)
 
 A magazine-style portfolio by [Sahiljeet Singh Kalsi](https://ghostofweb.com/). The Next.js site lives in [frontend](frontend/).
 

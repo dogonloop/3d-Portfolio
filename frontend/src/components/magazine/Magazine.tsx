@@ -380,7 +380,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
             </a>
             <a className="dir" href={site.socials.instagram} target="_blank" rel="noreferrer">
               <small>INSTAGRAM ↗</small>
-              <span>@sahiljwet_kk</span>
+              <span>@sahiljeet_kk</span>
               <em>Off the clock.</em>
             </a>
             <a className="dir" href={site.resumeUrl}>
