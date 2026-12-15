@@ -25,7 +25,7 @@ export const site = {
   ],
   openTo:
     "Happy to talk about backend performance, product engineering, or a problem you're stuck on.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ghostofweb.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ghostofweb.com",
   email: "sahiljeetsinghkalsi@gmail.com",
   resumeUrl: "/resume.pdf",
   socials: {

@@ -15,7 +15,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["https://ghostofweb.vercel.app", "http://localhost:5173", "http://localhost:3001"],
+    origin: ["https://ghostofweb.com", "https://ghostofweb.vercel.app", "http://localhost:5173", "http://localhost:3001"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
