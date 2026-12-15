@@ -16,6 +16,20 @@ const art: Record<string, Illustration> = {
   "sc18zp9nf1cyocuszuv8.png": { width: 5031, height: 3574, alt: "Architecture diagram of the parallel video transcoding pipeline." },
 };
 
-export function blogArt(src: string): Illustration | undefined {
-  return art[src.split("?")[0].split("/").pop() ?? ""];
+export function blogArt(src: string) {
+  const image = art[src.split("?")[0].split("/").pop() ?? ""];
+  if (!image) return undefined;
+  if (!/^https:\/\/res\.cloudinary\.com\/dfikqcwon\/image\/upload\/v\d+\/portfolio_blogs\/[\w.-]+$/.test(src)) {
+    return image;
+  }
+  const widths = [480, 768, 1080, 1440].filter((width) => width < image.width);
+  if (!widths.length) return image;
+  const variants = widths.map((width) =>
+    src.replace("/upload/", "/upload/c_limit,w_" + width + ",q_auto,f_auto/") + " " + width + "w"
+  );
+  return {
+    ...image,
+    srcSet: [...variants, src + " " + image.width + "w"].join(", "),
+    sizes: "(min-width: 900px) 820px, 94vw",
+  };
 }

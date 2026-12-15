@@ -74,7 +74,13 @@ export default async function BlogPostPage({
       h1: "h2",
       img: (tagName, attrs) => {
         const image = blogArt(attrs.src ?? "");
+        delete attrs.srcset;
+        delete attrs.sizes;
         if (image) {
+          if ("srcSet" in image && image.srcSet) {
+            attrs.srcset = image.srcSet;
+            attrs.sizes = image.sizes;
+          }
           attrs.width = String(image.width);
           attrs.height = String(image.height);
           if (!attrs.alt && image.alt) attrs.alt = image.alt;
@@ -84,7 +90,7 @@ export default async function BlogPostPage({
     },
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
-      img: ["src", "alt", "width", "height"],
+      img: ["src", "alt", "width", "height", "srcset", "sizes"],
       "*": ["style", "class"],
     },
     allowedSchemes: ["http", "https", "data"],
