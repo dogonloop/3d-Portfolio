@@ -32,6 +32,8 @@ export const site = {
   /** Link preview card. Keep the image under 300KB: WhatsApp drops heavy ones and shows the favicon instead. */
   share: {
     image: "/share/ghost-dog.jpg",
+    /** Silent loop for apps that play previews (iMessage, Discord). Its first frame matches the image. */
+    video: "/share/ghost-dog.mp4",
     width: 1200,
     height: 630,
     type: "image/jpeg",

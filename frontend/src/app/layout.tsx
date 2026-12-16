@@ -82,6 +82,16 @@ export const metadata: Metadata = {
         type: site.share.type,
       },
     ],
+    // Next resolves og:image against metadataBase but not og:video, so this one must be absolute.
+    videos: [
+      {
+        url: site.url + site.share.video,
+        secureUrl: site.url + site.share.video,
+        width: site.share.width,
+        height: site.share.height,
+        type: "video/mp4",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
