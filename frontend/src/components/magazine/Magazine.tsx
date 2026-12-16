@@ -15,6 +15,8 @@ import CopyButton from "./CopyButton";
 import { Colophon } from "./MagChrome";
 import CommitGraph from "./CommitGraph";
 import TocSpy from "./TocSpy";
+import PeekDog from "@/components/dog/PeekDog";
+import BurstDog from "@/components/dog/BurstDog";
 import type { Contributions } from "@/lib/github";
 
 /** `**text**` in content files becomes a highlighted figure. */
@@ -234,6 +236,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           <h2 className="hd">Features</h2>
           <p className="deck">Things built after hours, because they had to exist.</p>
           <div className="features">
+            <PeekDog />
             {ownProjects.map((p) => (
               <article className="feat" key={p.slug} id={p.slug}>
                 <div className="shot">
@@ -349,6 +352,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           <div className="kicker">PAGE 28 · LETTERS TO THE EDITOR</div>
           <h2 className="hd">Write In.</h2>
           <p className="deck">Got a product to build, or a problem you&apos;re stuck on? The editor reads everything.</p>
+          <BurstDog scene="letters" still="/dog/burst.webp" say="THIS ONE'S FASTEST!" />
           <div className="directory">
             <div className="dir big">
               <small>THE EDITOR&apos;S DESK · EMAIL</small>

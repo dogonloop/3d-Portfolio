@@ -9,6 +9,8 @@ import { SHOTS } from "./comicPage";
 /** Where the reader was when they left the homepage (restored on the way back). */
 const RETURN_KEY = "gow:return";
 type Shot = keyof typeof SHOTS;
+/** Length of the knock-knock-smash ending, in timeline units. */
+const SMASH = 3.6;
 
 /**
  * Plays the scroll comic: pins #intro, flips the cover open, then flies a camera
@@ -112,7 +114,7 @@ export default function ComicStage() {
           trigger: intro,
           pin: true,
           scrub: 0.32,
-          end: () => "+=" + Math.round(Math.max(620, window.innerHeight) * 13),
+          end: () => "+=" + Math.round(Math.max(620, window.innerHeight) * 14),
           invalidateOnRefresh: true,
         },
       }));
@@ -257,6 +259,11 @@ export default function ComicStage() {
       hold(0.3);
       tl.to(...say(".p7a")).to(q(".dog7"), { y: -16, duration: 0.2, yoyo: true, repeat: 1 });
       hold(0.6);
+      // the flat dog hops out of the panel... and comes back in 3D (see SmashOverlay)
+      tl.to(q(".dog7"), { y: -60, duration: 0.25, ease: "power2.out" })
+        .to(q(".dog7"), { y: 170, rotation: 24, transformOrigin: "50% 50%", duration: 0.35, ease: "power2.in" })
+        .addLabel("smash");
+      hold(SMASH);
 
       // ambient life, independent of scroll
       gsap.to(q(".led"), { opacity: 0.3, repeat: -1, yoyo: true, duration: 0.25, stagger: 0.1 });
@@ -275,13 +282,21 @@ export default function ComicStage() {
     const controls = intro.querySelectorAll<HTMLButtonElement>("[data-advance],[data-chapter]");
     let selected = -1;
     let travel: gsap.core.Tween | undefined;
+    const smashAt = () => gsap.utils.clamp(0, 1, (reel.time() - reel.labels.smash) / SMASH);
+    let smashed = 0;
     const paint = () => {
       const t = reel.time();
+      const p = smashAt();
+      if (p !== smashed) {
+        smashed = p;
+        window.dispatchEvent(new CustomEvent("gow:smash", { detail: p }));
+      }
       let current = 0;
       for (let i = 1; i < stops.length; i++) if (t >= stops[i] - .4) current = i;
       if (current === selected) return;
       selected = current;
       intro.dataset.plate = String(current);
+      window.dispatchEvent(new CustomEvent("gow:chapter", { detail: current }));
       buttons.forEach((b,i) => {
         if (i === current) b.setAttribute("aria-current","step");
         else b.removeAttribute("aria-current");
@@ -296,6 +311,12 @@ export default function ComicStage() {
       const st = reel.scrollTrigger;
       if (!st) return;
       stopTravel();
+      if (index >= stops.length && smashAt() < 0.6) {
+        // play the ending before leaving the comic
+        const position = { y: window.scrollY };
+        travel = gsap.to(position, { y: st.end - 4, duration: 3, ease: "power1.inOut", onUpdate: () => jumpTo(position.y) });
+        return;
+      }
       if (index >= stops.length) {
         jumpTo(issueTop());
         issue.focus({ preventScroll: true });

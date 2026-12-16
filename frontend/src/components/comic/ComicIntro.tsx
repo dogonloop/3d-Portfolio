@@ -2,6 +2,7 @@ import { COMIC_PAGE } from "./comicPage";
 import DogSeal from "./DogSeal";
 import ComicStage from "./ComicStage";
 import PressScenery from "./PressScenery";
+import SmashOverlay from "@/components/dog/SmashOverlay";
 
 const chapters = ["Cover", "College", "First build", "First jobs", "Newral", "EyeSetu", "Projects", "Finale"];
 
@@ -26,6 +27,7 @@ export default function ComicIntro() {
             dangerouslySetInnerHTML={{ __html: COMIC_PAGE }}
           />
         </div>
+        <SmashOverlay />
         <div className="cc-book">
           <div className="cc-flip">
             <div id="ccover">
@@ -80,7 +82,7 @@ export default function ComicIntro() {
         </nav>
       </section>
       <noscript>
-        <style>{`#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.press-scene,.press-rail,.press-byline,.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
+        <style>{`#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.smash,.press-scene,.press-rail,.press-byline,.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
       </noscript>
       <ComicStage />
     </>

@@ -7,6 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "./globals.css";
 import "./comic.css";
 import "./press.css";
+import "./dog.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

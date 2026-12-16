@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { meMarkup } from "@/components/comic/art";
 import { API_URL } from "@/lib/api";
 import { getVisitorId } from "@/lib/visitor";
+import CoverDog, { type CoverDogHandle } from "@/components/dog/CoverDog";
 
 const HOVER_LINES = ["OH, YOU'RE CLICKING THAT?", "GOOD CHOICE.", "READ THE FULL FILE. IT'S GOOD.", "THAT ONE'S MY FAVOURITE."];
 const PAT_LINES = ["WOOF!", "GOOD HUMAN.", "AGAIN!", "SHIP IT!", "10/10 PAT."];
@@ -13,6 +14,7 @@ const PAT_LINES = ["WOOF!", "GOOD HUMAN.", "AGAIN!", "SHIP IT!", "10/10 PAT."];
 export default function HeroPortrait() {
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const dogRef = useRef<CoverDogHandle>(null);
   const [line, setLine] = useState("HEY. MOVE YOUR CURSOR. I SEE YOU.");
   const [dogLine, setDogLine] = useState("PAT ME!");
   const [pats, setPats] = useState<number | null>(null);
@@ -94,8 +96,8 @@ export default function HeroPortrait() {
         box.appendChild(el);
         gsap.to(el, { y: -90 - Math.random() * 40, x: (Math.random() - 0.5) * 70, opacity: 0, duration: 1, ease: "power1.out", onComplete: () => el.remove() });
       }
-      gsap.fromTo(dog, { scale: 1 }, { scale: 1.12, yoyo: true, repeat: 1, duration: 0.14 });
     }
+    dogRef.current?.pat();
     setDogLine(PAT_LINES[Math.floor(Math.random() * PAT_LINES.length)]);
     try {
       const res = await fetch(`${API_URL}/api/mascot/pat`, {
@@ -112,7 +114,8 @@ export default function HeroPortrait() {
   };
 
   return (
-    <div className="hero" ref={boxRef}>
+    <div className="hero-wrap" ref={boxRef}>
+    <div className="hero">
       <div className="bubble b1 comic" aria-live="polite">
         {line}
       </div>
@@ -124,15 +127,12 @@ export default function HeroPortrait() {
         aria-label="Comic portrait of Sahiljeet: black turban, gold aviators, beard, varsity jacket"
         dangerouslySetInnerHTML={{ __html: meMarkup(0, 0, 685, "me-hero") }}
       />
+    </div>
       <button type="button" className="bubble b2" onClick={pat}>
         {dogLine}
         {pats !== null && <span className="pat-count">{pats.toLocaleString()} PATS SO FAR</span>}
       </button>
-      <button type="button" className="dogbtn" aria-label="Pat the dog" onClick={pat}>
-        <svg viewBox="-2 -2 68 64" width="100%" aria-hidden="true">
-          <use href="#dog" />
-        </svg>
-      </button>
+      <CoverDog ref={dogRef} onPat={pat} />
     </div>
   );
 }

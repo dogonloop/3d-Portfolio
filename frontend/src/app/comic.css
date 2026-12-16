@@ -119,10 +119,10 @@
 .bubble::after { content: ""; position: absolute; bottom: -20px; border: 12px solid transparent; border-top: 22px solid var(--ink); }
 .bubble.b1 { right: 4%; top: 5%; max-width: 44%; }
 .bubble.b1::after { left: 22%; transform: skewX(25deg); }
-.bubble.b2 { left: 3%; bottom: 27%; max-width: 32%; cursor: pointer; }
-.bubble.b2::after { left: 30%; transform: skewX(20deg); }
+.bubble.b2 { left: -4%; bottom: 37%; max-width: 32%; cursor: pointer; }
+.bubble.b2::after { left: 30%; bottom: -29px; transform: skewX(20deg); z-index: -1; }
 .pat-count { display: block; font: 13px var(--font-comic); color: var(--red); margin-top: 2px; }
-.dogbtn { position: absolute; left: 2%; bottom: 2%; width: 28%; cursor: pointer; z-index: 2; background: none; border: 0; padding: 0; }
+.hero-wrap { position: relative; }
 .heart { position: absolute; font: 28px var(--font-comic); color: var(--red); pointer-events: none; z-index: 3; }
 .tools { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
 .gbtn { font: 20px var(--font-comic); letter-spacing: 1px; padding: 6px 14px; border: 3px solid var(--ink); background: #fff; box-shadow: 4px 4px 0 var(--ink); cursor: pointer; color: var(--ink); text-decoration: none; display: inline-block; }
