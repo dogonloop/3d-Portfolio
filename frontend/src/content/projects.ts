@@ -250,6 +250,7 @@ export const ownProjects: Project[] = [
     href: "https://gaberina.ghostofweb.com/",
     logo: "/assets/project-logo3.png",
     cover: "/projects/gaberina/cover.png",
+    shareImage: "/share/gaberina.jpg",
     video: {
       src: "/projects/gaberina/showcase.mp4",
       poster: "/projects/gaberina/showcase-poster.jpg",

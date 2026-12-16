@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const description = excerptOf(blog.content);
   const cover = toHttps(blog.coverImage);
-  const ogImageUrl = cover || "/og-default.png";
+  const ogImageUrl = cover || site.share.image;
 
   return {
     title: blog.title,

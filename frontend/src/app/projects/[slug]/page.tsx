@@ -22,7 +22,7 @@ export async function generateMetadata({
   const project = ownProjects.find((p) => p.slug === slug);
   if (!project) return { title: "Project not found" };
 
-  const coverImage = project.cover || "/og-default.png";
+  const coverImage = project.shareImage || project.cover || site.share.image;
 
   return {
     title: project.title,

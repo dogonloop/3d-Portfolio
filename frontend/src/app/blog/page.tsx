@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og-default.png",
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — Technical Blog`,
-        type: "image/png",
+        url: site.share.image,
+        width: site.share.width,
+        height: site.share.height,
+        alt: site.share.alt,
+        type: site.share.type,
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Blog | ${site.name}`,
     description: blogDescription,
-    images: ["/og-default.png"],
+    images: [{ url: site.share.image, alt: site.share.alt }],
     creator: site.socials.twitterHandle || "@ghostofweb",
   },
 };

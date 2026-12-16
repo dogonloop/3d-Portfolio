@@ -75,11 +75,11 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/comic/issue-one.png",
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — ${site.role}`,
-        type: "image/png",
+        url: site.share.image,
+        width: site.share.width,
+        height: site.share.height,
+        alt: site.share.alt,
+        type: site.share.type,
       },
     ],
   },
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.bio,
-    images: ["/comic/issue-one.png"],
+    images: [{ url: site.share.image, alt: site.share.alt }],
     creator: site.socials.twitterHandle || "@ghostofweb",
   },
   robots: {

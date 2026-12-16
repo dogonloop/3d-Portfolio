@@ -29,6 +29,14 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://ghostofweb.com",
   email: "sahiljeetsinghkalsi@gmail.com",
   resumeUrl: "/resume.pdf",
+  /** Link preview card. Keep the image under 300KB: WhatsApp drops heavy ones and shows the favicon instead. */
+  share: {
+    image: "/share/ghost-dog.jpg",
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: "Ghost of Web: a 3D dog in headphones smashing through a comic page",
+  },
   socials: {
     github: "https://github.com/ghostofweb",
     instagram: "https://www.instagram.com/sahiljeet_kk/",

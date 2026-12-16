@@ -25,6 +25,8 @@ export interface Project {
   repository?: string;
   logo: string;
   cover: string;
+  /** Lighter 1200x630 card for link previews, when the cover is too heavy for WhatsApp. */
+  shareImage?: string;
   tags: ProjectTag[];
   video?: ProjectVideo;
   shots: ProjectShot[];
