@@ -15,6 +15,8 @@ import CopyButton from "./CopyButton";
 import { Colophon } from "./MagChrome";
 import CommitGraph from "./CommitGraph";
 import TocSpy from "./TocSpy";
+import MagMotion from "./MagMotion";
+import Numbers from "./Numbers";
 import PeekDog from "@/components/dog/PeekDog";
 import BurstDog from "@/components/dog/BurstDog";
 import type { Contributions } from "@/lib/github";
@@ -45,15 +47,6 @@ const AD_LINES: Record<string, string> = {
   Observability: "Sees the fire before it starts.",
   "Cloud & DevOps": "Ships to both app stores, too.",
 };
-
-const STORY = [
-  { yr: "2022", title: "THE ORIGIN", at: "Don Bosco Institute of Technology", text: "Started a BCA in New Delhi, and landed in the top 100 of the whole university." },
-  { yr: "2023", title: "CODE CLICKED", at: "Second year", text: "Wanted to build a perfume site. Built it, and never logged off." },
-  { yr: "2023", title: "FIRST GIG", at: "Tech Access Learning", text: "Mobile developer: native Android in Kotlin, cross-platform in React Native." },
-  { yr: "2025", title: "THE CREW", at: "Unite Creatives", text: "Programming Challenge Head for a creative community." },
-  { yr: "2025", title: "GRADUATED", at: "BCA · CGPA 9.16", text: "Then straight into an MCA, and the big leagues." },
-  { yr: "2025", title: "BIG LEAGUES", at: "Newral", text: "Intern to Software Engineer in four months, on a platform for 100,000+ students." },
-];
 
 export default function Magazine({ posts, grind }: { posts: Post[] | null; grind: Contributions | null }) {
   return (
@@ -86,12 +79,12 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
               <small>Sole engineer at EyeSetu, owning the whole product, end to end.</small>
             </p>
             <p>
-              <a href="#story"><span>FROM A CLASSROOM TO PRODUCTION</span></a>
-              <small>Top 100 in the university, a 9.16 CGPA, and a perfume site.</small>
+              <a href="#numbers"><span>FOUR NUMBERS, DRAWN TO SCALE</span></a>
+              <small>CPU, cores, minutes and seconds, before and after.</small>
             </p>
             <p>
               <a href="#file"><span>THE FULL FILE</span></a>
-              <small>Every job, every win, in detail. Page 06.</small>
+              <small>Every job, every win, in detail. Page 05.</small>
             </p>
             <p>
               <a href="#features"><span>{ownProjects.length} SIDE QUESTS + THE COLUMNS</span></a>
@@ -110,7 +103,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
       <nav className="toc" aria-label="Contents">
         <div className="wrap">
           {grind && <a href="#grind">THE GRIND</a>}
-          <a href="#story">THE STORY</a>
+          <a href="#numbers">NUMBERS</a>
           <a href="#file">THE FULL FILE</a>
           <a href="#features">FEATURES</a>
           <a href="#columns">COLUMNS</a>
@@ -118,39 +111,20 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           <a href="#classifieds">CLASSIFIEDS</a>
           <a href="#letters">LETTERS</a>
           <span className="sp" />
-          <a href={site.resumeUrl}>RESUME ↗</a>
+          <a href={site.resumeUrl}>RESUME PDF ↗</a>
         </div>
         <TocSpy />
+        <MagMotion />
       </nav>
 
       <div className="wrap">
         {grind && <CommitGraph data={grind} />}
-        <section className="mag" id="story">
-          <div className="kicker">PAGE 04 · ORIGINS</div>
-          <h2 className="hd">The Story So Far</h2>
-          <p className="deck">I’m Sahiljeet. I started with a perfume website in college. Today I build the apps and backend at EyeSetu.</p>
-          <div className="strip">
-            {STORY.map((s) => (
-              <div className="frame" key={s.title}>
-                <span className="yr">{s.yr}</span>
-                <h3>{s.title}</h3>
-                <div className="at">{s.at}</div>
-                <p>{s.text}</p>
-              </div>
-            ))}
-            <div className="frame now">
-              <span className="yr">NOW</span>
-              <h3>THE WHOLE PRODUCT</h3>
-              <div className="at">EyeSetu</div>
-              <p>Sole engineer: three apps, backend, CRM, automation and DevOps.</p>
-            </div>
-          </div>
-        </section>
+        <Numbers />
 
         <section className="mag" id="file">
-          <div className="kicker">PAGE 06 · THE FULL FILE</div>
+          <div className="kicker">PAGE 05 · THE FULL FILE</div>
           <h2 className="hd">Experience</h2>
-          <p className="deck">The details behind the panels.</p>
+          <p className="deck">The work the big four numbers left out.</p>
           {experiences.map((exp) => (
             <article className="xp" key={exp.id}>
               <div>
@@ -173,6 +147,11 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
                     exp.company
                   )}
                 </h3>
+                {exp.figures && (
+                  <ul className="figs">
+                    {exp.figures.map(([n, label]) => <li className="fig" key={label}><b>{n}</b><span>{label}</span></li>)}
+                  </ul>
+                )}
                 {exp.roles.map((role) => {
                   const body = (
                     <>
@@ -332,6 +311,11 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
           </div>
         </section>
 
+        <div className="ticker bleed" aria-hidden="true">
+          <div>{"TYPESCRIPT ✦ NODE.JS ✦ NESTJS ✦ REACT ✦ FLUTTER ✦ ".repeat(3)}</div>
+          <div>{"POSTGRESQL ✦ REDIS ✦ AWS ✦ FFMPEG ✦ DOCKER ✦ ".repeat(3)}</div>
+        </div>
+
         <section className="mag" id="classifieds">
           <div className="kicker">PAGE 24 · CLASSIFIEDS</div>
           <h2 className="hd">Skills For Hire</h2>
@@ -413,6 +397,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
         </section>
         <Colophon />
       </div>
+      <div className="cv-dock"><Link className="to-cv" href="/">← NORMAL RÉSUMÉ</Link></div>
     </main>
   );
 }

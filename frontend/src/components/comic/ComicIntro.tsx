@@ -1,4 +1,5 @@
 import { COMIC_PAGE } from "./comicPage";
+import Link from "next/link";
 import DogSeal from "./DogSeal";
 import ComicStage from "./ComicStage";
 import PressScenery from "./PressScenery";
@@ -14,11 +15,11 @@ export default function ComicIntro() {
   return (
     <>
       <a className="gow-skip" href="#issue">
-        Skip to portfolio
+        Skip to the magazine
       </a>
       <section id="intro" aria-label="Comic: the story of Sahiljeet Singh Kalsi, from college to now">
         <PressScenery />
-        <div className="press-byline"><span>New Delhi</span> <b>Independent Press</b></div>
+        <Link className="to-cv" href="/">← NORMAL RÉSUMÉ</Link>
         <div id="pagewrap">
           <svg
             id="page"
@@ -82,7 +83,7 @@ export default function ComicIntro() {
         </nav>
       </section>
       <noscript>
-        <style>{`#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.smash,.press-scene,.press-rail,.press-byline,.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
+        <style>{`.nums{height:auto!important}.nums-pin{position:static!important;height:auto!important}.num{position:relative!important}#intro{height:auto;overflow:visible;padding:24px}#pagewrap{position:static}#intro #page{position:static;width:100%;height:auto;visibility:visible}.smash,.press-scene,.press-rail,.cc-book,.cc-hint,.gow-skip{display:none}`}</style>
       </noscript>
       <ComicStage />
     </>

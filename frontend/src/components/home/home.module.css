@@ -1,0 +1,26 @@
+.door { display: block; width: 128px; font-size: 14px; line-height: 1.35; }
+.door img { display: block; width: 100%; height: auto; transform-origin: 0 100%; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1), box-shadow 0.25s; }
+.door span { display: block; margin-top: 12px; color: var(--red); font-weight: 500; }
+.door:hover img, .door:focus-visible img { transform: rotate(-3deg) translateY(-3px); box-shadow: 8px 10px 0 var(--shade); }
+
+.theme { position: absolute; right: 32px; top: 28px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; cursor: pointer; color: var(--soft); }
+.theme:hover { color: var(--ink); background: var(--line); }
+.theme svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sun { display: none; }
+:global([data-theme="dark"]) .sun { display: block; }
+:global([data-theme="dark"]) .moon { display: none; }
+
+.walk { position: relative; height: 64px; margin-bottom: 64px; border-bottom: 1px solid var(--line); }
+.dog { position: absolute; left: 0; bottom: -3px; width: 68px; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.flip { transform: scaleX(var(--face, 1)); }
+.heart { position: absolute; top: -8px; font-style: normal; font-size: 16px; color: #e8364c; pointer-events: none; animation: float 1.1s ease-out forwards; }
+@keyframes float { from { opacity: 1; transform: translateY(0) scale(0.6); } to { opacity: 0; transform: translateY(-44px) scale(1.2); } }
+.pats { position: absolute; right: 0; bottom: -28px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 720px) {
+  .door { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: center; width: auto; font-size: 16px; }
+  .door span { margin: 0; }
+  .theme { right: 12px; top: 12px; }
+  .walk { margin-bottom: 52px; }
+}
+@media print { .theme, .walk { display: none; } }

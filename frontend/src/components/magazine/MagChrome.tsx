@@ -6,11 +6,12 @@ import DogSeal from "@/components/comic/DogSeal";
 export function MagHead() {
   return (
     <header className="mag-head">
-      <Link href="/" className="logo">
+      <Link href="/magazine" className="logo">
         Ghost Of Web
       </Link>
       <nav aria-label="Site">
-        <Link href="/#file">THE FULL FILE</Link>
+        <Link href="/">HOME</Link>
+        <Link href="/magazine#file">THE FULL FILE</Link>
         <Link href="/blog">BACK ISSUES</Link>
         <a href={site.resumeUrl}>RESUME</a>
       </nav>

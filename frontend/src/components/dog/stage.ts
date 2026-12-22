@@ -30,7 +30,7 @@ export function createStage(canvas: HTMLCanvasElement, { height, centerY = 0, ma
   scene.add(new HemisphereLight("#fff6e6", new Color("#c98b4a"), 1.1), key, fill, cyan, pink);
 
   let tick: (dt: number, t: number) => void = () => {};
-  let frame = 0, last = 0, total = 0, onScreen = false;
+  let frame = 0, last = 0, total = 0, onScreen = false, ready = false, warming = false, gone = false;
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - last) / 1000 || 0);
@@ -41,6 +41,14 @@ export function createStage(canvas: HTMLCanvasElement, { height, centerY = 0, ma
   };
   const sync = () => {
     const run = onScreen && !document.hidden;
+    // build the shaders off the main thread first, so his entrance never freezes the scroll
+    if (run && !ready) {
+      if (warming) return;
+      warming = true;
+      const go = () => { ready = true; if (!gone) sync(); };
+      renderer.compileAsync(scene, camera).then(go, go);
+      return;
+    }
     if (run && !frame) { last = performance.now(); frame = requestAnimationFrame(loop); }
     if (!run && frame) { cancelAnimationFrame(frame); frame = 0; }
   };
@@ -65,6 +73,7 @@ export function createStage(canvas: HTMLCanvasElement, { height, centerY = 0, ma
     width: () => height * camera.aspect,
     onTick(fn: typeof tick) { tick = fn; },
     dispose() {
+      gone = true;
       cancelAnimationFrame(frame);
       size.disconnect();
       view.disconnect();
@@ -97,6 +106,3 @@ export function createGaze(canvas: HTMLCanvasElement) {
     dispose() { window.removeEventListener("pointermove", onMove); },
   };
 }
-
-/** Beat clock in beats. Silent by default; the music takes over when it plays. */
-export interface BeatClock { position(): number; }

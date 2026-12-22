@@ -41,6 +41,11 @@ export default function HeroPortrait() {
       const dy = e.clientY - (r.top + r.height * 0.33);
       const d = Math.hypot(dx, dy) || 1;
       const k = Math.min(d / 160, 1);
+      // the page has depth: he, the rays and the frame each drift by a different amount
+      if (!reduce && e.pointerType === "mouse") {
+        boxRef.current?.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3));
+        boxRef.current?.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+      }
       gsap.to(irises, { x: (dx / d) * k * 2.8, y: (dy / d) * k * 1.2, duration: 0.35, ease: "power2.out" });
     };
     window.addEventListener("pointermove", onMove);

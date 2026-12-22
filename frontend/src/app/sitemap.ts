@@ -7,7 +7,7 @@ export const revalidate = 300;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = site.url;
-  const urls = new Set([base + "/", base + "/blog"]);
+  const urls = new Set([base + "/", base + "/magazine", base + "/blog"]);
   for (const project of ownProjects) urls.add(base + "/projects/" + project.slug);
   let page = 1;
   while (true) {

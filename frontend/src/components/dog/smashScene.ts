@@ -145,7 +145,7 @@ export function createSmash(canvas: HTMLCanvasElement, { paper, height = 7, offs
         for (let y = 250; y > 14; y -= 17) c.lineTo(6 + rnd() * 24, y);
         c.fillStyle = "#fffaf0";
         c.fill();
-        const slab = getComputedStyle(document.body).getPropertyValue("--font-slab") || "Georgia, serif";
+        const slab = getComputedStyle(canvas).getPropertyValue("--font-slab") || "Georgia, serif";
         c.font = `150px ${slab}`;
         c.textAlign = "center";
         c.fillStyle = "#d7263d";

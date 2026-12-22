@@ -8,6 +8,7 @@ import ImageLightbox from "@/components/common/ImageLightbox";
 import LinkedData, { author } from "@/components/magazine/LinkedData";
 import { blogArt } from "@/content/blogArt";
 import ComicDefs from "@/components/comic/ComicDefs";
+import { gow } from "@/app/fonts";
 import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 import { getPost, formatDate, readMinutes } from "@/lib/posts";
 
@@ -97,7 +98,7 @@ export default async function BlogPostPage({
   });
 
   return (
-    <div className="gow">
+    <div className={gow}>
       <LinkedData value={{
         "@type": "BlogPosting", headline: blog.title, datePublished: blog.createdAt,
         author: blog.author?.name && blog.author.name !== site.name

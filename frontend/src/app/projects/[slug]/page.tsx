@@ -7,6 +7,7 @@ import { ownProjects } from "@/content/projects";
 import ImageLightbox from "@/components/common/ImageLightbox";
 import LinkedData, { author } from "@/components/magazine/LinkedData";
 import ComicDefs from "@/components/comic/ComicDefs";
+import { gow } from "@/app/fonts";
 import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 
 export function generateStaticParams() {
@@ -65,7 +66,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <div className="gow">
+    <div className={gow}>
       <LinkedData value={{
         "@type": project.repository ? "SoftwareSourceCode" : "CreativeWork",
         name: project.title, description: project.desc, author,
@@ -78,7 +79,7 @@ export default async function ProjectPage({
       </div>
     <div className="project-story mx-auto max-w-3xl px-6 pb-12 pt-12">
       <Link
-        href="/#features"
+        href="/magazine#features"
         className="comic"
       >
         ← Back to projects

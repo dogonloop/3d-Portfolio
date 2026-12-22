@@ -13,21 +13,6 @@ export default function TocSpy() {
     const strip = document.querySelector<HTMLElement>(".toc .wrap");
     if (!issue || !strip || sections.length === 0) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const entrance = reduced || !("IntersectionObserver" in window) ? null : new IntersectionObserver(entries => {
-      let offset = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entrance?.unobserve(entry.target);
-        if (entry.boundingClientRect.top < 100) continue;
-        entry.target.animate([
-          { translate: "0 24px", rotate: "-1.4deg", opacity: .6 },
-          { translate: "0 0", rotate: "0deg", opacity: 1 },
-        ], { duration: 410, delay: Math.min(offset++ * 55, 170), easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards" });
-      }
-    });
-    issue.querySelectorAll("section.mag .hd,.feat,.frame,.xp").forEach(el => entrance?.observe(el));
-
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -37,7 +22,7 @@ export default function TocSpy() {
       for (const s of sections) {
         if (s.getBoundingClientRect().top <= Math.max(126, innerHeight * .32) || progress === 1) current = s.id;
       }
-      issue.style.setProperty("--read", (progress * 100).toFixed(2) + "%");
+      strip.parentElement!.style.setProperty("--read", (progress * 100).toFixed(2) + "%");
       if (issue.dataset.section === current) return;
       issue.dataset.section = current;
       links.forEach(a => {
@@ -56,11 +41,24 @@ export default function TocSpy() {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    // A plain #link leaves a history entry Next.js can't restore, which breaks Back from a project page.
+    // pushState is patched by Next.js, so going through it keeps the entry whole.
+    const jump = (e: MouseEvent) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      const target = a && document.getElementById(a.hash.slice(1));
+      if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      window.history.pushState(null, "", a.hash);
+      target.scrollIntoView();
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    };
+    issue.addEventListener("click", jump);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
-      entrance?.disconnect();
+      issue.removeEventListener("click", jump);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);

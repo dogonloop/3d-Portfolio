@@ -1,0 +1,29 @@
+.dog { position: relative; display: block; width: 100%; aspect-ratio: 200 / 150; }
+.dog svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.head { position: absolute; left: 42%; top: -13%; width: 60%; height: auto; max-width: none; transform-origin: 30% 80%; }
+.glad, .stand { visibility: hidden; }
+.stand g { transform-box: view-box; }
+.tail { transform-origin: 42px 80px; }
+.seat .tail { transform-origin: 50px 126px; }
+
+:is([data-mood="run"].dog, [data-mood="run"] .dog) .stand { visibility: visible; }
+:is([data-mood="run"].dog, [data-mood="run"] .dog) .seat { visibility: hidden; }
+:is([data-mood="happy"].dog, [data-mood="happy"] .dog) .head { visibility: hidden; }
+:is([data-mood="happy"].dog, [data-mood="happy"] .dog) .glad { visibility: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tail { animation: wag 0.9s ease-in-out infinite alternate; }
+  :is([data-mood="happy"].dog, [data-mood="happy"] .dog) .tail { animation-duration: 0.12s; }
+  :is([data-mood="happy"].dog, [data-mood="happy"] .dog) .head { animation: nuzzle 0.3s ease-in-out infinite alternate; }
+  :is([data-mood="run"].dog, [data-mood="run"] .dog) svg { animation: bob 0.2s ease-in-out infinite alternate; }
+  :is([data-mood="run"].dog, [data-mood="run"] .dog) .head { animation: nod 0.2s ease-in-out infinite alternate; }
+  :is([data-mood="run"].dog, [data-mood="run"] .dog) .a { animation: step 0.2s ease-in-out infinite alternate; }
+  :is([data-mood="run"].dog, [data-mood="run"] .dog) .b { animation: step 0.2s ease-in-out infinite alternate-reverse; }
+}
+.a, .b { transform-origin: 50% 104px; }
+.stand .a:nth-of-type(2) { transform-origin: 122px 104px; }
+@keyframes step { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+@keyframes bob { from { transform: translateY(1.5%); } to { transform: translateY(-2.5%); } }
+@keyframes nod { from { transform: translateY(2%) rotate(1.5deg); } to { transform: translateY(-3%) rotate(-1.5deg); } }
+@keyframes nuzzle { from { transform: rotate(-4deg); } to { transform: rotate(5deg) translateY(-3%); } }
+@keyframes wag { from { transform: rotate(-9deg); } to { transform: rotate(16deg); } }

@@ -2,9 +2,6 @@
 .cover-dog { position: absolute; left: -7%; bottom: -8.5%; width: 47%; aspect-ratio: 1; z-index: 2; pointer-events: none; }
 .cover-dog canvas, .cover-dog img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .dogbtn { position: absolute; inset: 14% 12% 8%; pointer-events: auto; cursor: pointer; background: none; border: 0; padding: 0; border-radius: 45%; }
-.beatbtn { position: absolute; left: 41%; bottom: -19px; z-index: 3; font: 17px var(--font-comic); letter-spacing: 1px; padding: 4px 12px; border: 3px solid var(--ink); background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; }
-.beatbtn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-.beatbtn.on { background: var(--cyan); }
 
 /* the comic's ending */
 .smash { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }

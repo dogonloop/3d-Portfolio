@@ -1,0 +1,153 @@
+/* ============================================================
+   The magazine in motion. MagMotion.tsx turns scroll into numbers between 0 and 1;
+   this file says what they look like. With no script or reduced motion every value
+   falls back to 1, which is the finished page.
+   ============================================================ */
+/* scoped to the element they are set on, so a scroll frame never restyles whole subtrees */
+@property --in { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --out { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --wipe { syntax: "<number>"; inherits: false; initial-value: 1; }
+
+.gow { overflow-x: clip; }
+.bleed { width: 100vw; margin-inline: calc(50% - 50vw); }
+.gow .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------------- the cover star ---------------- */
+.hero { background: none; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -30%; z-index: -1; background: repeating-conic-gradient(from 0deg at 50% 46%, #f6c445 0 8deg, #f2a531 8deg 16deg); translate: calc(var(--mx, 0) * 26px) calc(var(--my, 0) * 26px); rotate: calc(var(--leave, 0) * 40deg); }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(#ca44274d 1px, transparent 1.5px) 0 0 / 6px 6px; }
+.hero-me { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -10px + var(--leave, 0) * 90px); }
+
+/* ---------------- arrivals ---------------- */
+.gow :is(.kicker, .deck, .hd, .xp-logo, .fig, .g, .feat, .col-item, .card, .gpa, .ad, .dir, .honor) { --out: calc(1 - var(--in, 1)); }
+section.mag .hd { translate: calc(var(--out) * -70px) 0; rotate: calc(var(--out) * -3deg); opacity: calc(0.15 + 0.85 * var(--in, 1)); transform-origin: 0 100%; text-shadow: calc(3px + var(--out) * 26px) calc(3px + var(--out) * 10px) 0 var(--cyan); }
+section.mag > .kicker { translate: calc(var(--out) * 90px) 0; }
+section.mag > .deck { opacity: var(--in, 1); translate: 0 calc(var(--out) * 26px); }
+.feat { translate: calc(var(--out) * var(--dx, 0px)) calc(var(--out) * 120px); rotate: calc(var(--out) * var(--dr, 5deg)); }
+.feat:nth-of-type(3n + 2) { --dx: -110px; --dr: -7deg; }
+.feat:nth-of-type(3n + 1) { --dx: 110px; --dr: 7deg; }
+.feat .shot img { scale: 1.05; }
+.col-item { translate: 0 calc(var(--out) * 70px); opacity: var(--in, 1); }
+.card { rotate: calc(var(--out) * -4deg); translate: calc(var(--out) * -60px) calc(var(--out) * 40px); }
+.card.extra { rotate: calc(var(--out) * 4deg); translate: calc(var(--out) * 60px) calc(var(--out) * 40px); }
+.gpa, .honor { scale: calc(1 + var(--out) * 1.8); opacity: clamp(0, calc(var(--in, 1) * 2 - 0.6), 1); }
+.ad { rotate: calc(var(--out) * 14deg); translate: calc(var(--out) * 50px) calc(var(--out) * 110px); }
+.ad:nth-child(odd) { rotate: calc(var(--out) * -11deg); translate: calc(var(--out) * -60px) calc(var(--out) * 90px); }
+.dir { translate: 0 calc(var(--out) * 46px); rotate: calc(var(--out) * 2deg); }
+.dir:nth-child(even) { rotate: calc(var(--out) * -2deg); }
+.m { background: linear-gradient(#f6c445d9, #f6c445d9) 0 100% / calc(var(--in, 1) * 100%) 48% no-repeat; }
+
+/* ---------------- by the numbers ---------------- */
+.nums { scroll-margin-top: 50px; margin-top: 76px; }
+.nums .nums-top { width: min(1072px, 100vw - 48px); margin: 0 auto; }
+.num { color: var(--ink); overflow: hidden; }
+.num-cpu { background: #ffcf4d; --hot: #d7263d; }
+.num-video { background: #59bfc6; --hot: #d7263d; }
+.num-cores { background: #2b2a55; color: #fff6e2; --hot: #f6c445; }
+.num-booking { background: #e8503f; color: #fff6e2; --hot: #f6c445; }
+.num::before { content: ""; position: absolute; inset: 0; background: radial-gradient(currentColor 1.4px, transparent 1.8px) 0 0 / 12px 12px; opacity: 0.13; pointer-events: none; }
+.num { position: relative; }
+.num-in { width: min(1072px, 100vw - 48px); margin: auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 56px 0; position: relative; }
+.num-where { display: inline-block; font: 20px var(--font-comic); letter-spacing: 2px; background: var(--ink); color: #fff6e2; padding: 2px 12px; transform: rotate(-2deg); }
+.num h3 { font: 400 clamp(30px, 4vw, 50px)/1 var(--font-slab); margin: 16px 0 6px; }
+.num-fig { margin: 0; }
+.num-fig s { position: relative; display: inline-block; font: 34px var(--font-comic); letter-spacing: 1px; text-decoration: none; }
+.num-fig s::after { content: ""; position: absolute; left: -6px; right: -6px; top: 48%; height: 6px; background: var(--hot); transform: rotate(-4deg) scaleX(clamp(0, calc(var(--p, 1) * 3), 1)); transform-origin: 0 50%; }
+.num-fig b { display: block; font: 400 clamp(68px, 10.6vw, 148px)/0.95 var(--font-slab); letter-spacing: -2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.num-how { font: 21px/1.45 var(--font-news); max-width: 26em; margin: 16px 0 0; }
+.num-art { max-width: 460px; width: 100%; justify-self: end; }
+.num-art svg { display: block; width: 100%; overflow: visible; }
+.num-art :is(.ring, .face, .tick, .hand, .crown) { fill: none; stroke: #17130f; stroke-width: 8; stroke-linecap: round; }
+.ring { stroke-width: 46 !important; stroke-linecap: butt !important; }
+.ring.hot { stroke: color-mix(in oklch, #2f9e5b calc(var(--p, 1) * 100%), #d7263d); stroke-width: 30 !important; stroke-dasharray: calc(297 - 222 * var(--p, 1)) 400; }
+.num-cpu .tick { stroke-width: 5; }
+.needle { transform-origin: 200px 200px; transform: rotate(calc(132.3deg - 199.8deg * var(--p, 1))); fill: #17130f; }
+.num-cpu text { font: 34px var(--font-comic); text-anchor: middle; fill: #17130f; letter-spacing: 3px; }
+.num-art .face { fill: #fffaf0; stroke-width: 11; }
+.wedge { fill: none; stroke: #d7263d; stroke-width: 150; stroke-dasharray: calc(360 - 330 * var(--p, 1)) 720; }
+.hand { transform-origin: 200px 200px; }
+.hand.hour { stroke-width: 15; transform: rotate(calc(180deg - 165deg * var(--p, 1))); }
+.hand.minute { transform: rotate(calc(-1980deg * var(--p, 1))); }
+.cap { fill: #17130f; }
+.core { --k: clamp(0, calc(var(--p, 1) * 38 - (32 - var(--i))), 6); transform-box: fill-box; transform-origin: 50% 50%; }
+.core:not(.kept) { transform: translateY(calc(var(--k) * 34px)) rotate(calc(var(--k) * 9deg)); opacity: calc(1 - var(--k) / 6); }
+.core path { stroke: #8f8dc4; stroke-width: 5; }
+.core rect { fill: #17130f; stroke: #8f8dc4; stroke-width: 4; }
+.core .die { fill: #8f8dc4; stroke: none; }
+.core.kept :is(path, rect) { stroke: #f6c445; }
+.core.kept .die { fill: #f6c445; }
+.sec { stroke: #17130f; stroke-width: 5; }
+.sec:not(.kept) { opacity: calc(1 - 0.88 * clamp(0, calc(var(--p, 1) * 92 - (119 - var(--i))), 1)); }
+.sec.kept { stroke: #d7263d; }
+.num-booking .crown { fill: #17130f; stroke-width: 12; }
+.sweep { fill: #17130f; transform-origin: 200px 216px; transform: rotate(calc(360deg - 270deg * var(--p, 1))); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nums { height: calc(var(--n) * 115vh); }
+  .nums-pin { position: sticky; top: 52px; height: calc(100svh - 52px); overflow: hidden; }
+  .nums .nums-top { position: absolute; inset: 26px 0 auto; z-index: 3; pointer-events: none; display: flex; align-items: center; gap: 14px; }
+  .nums .nums-top .hd { font-size: 26px; margin: 0; text-shadow: none; color: #17130f; background: #fff6e2; border: 3px solid var(--ink); padding: 5px 12px; box-shadow: 4px 4px 0 var(--ink); }
+  .nums .nums-top .kicker { display: none; }
+  .num { position: absolute; inset: 0; display: grid; clip-path: polygon(0 calc((1 - var(--wipe, 1)) * 125%), 100% calc((1 - var(--wipe, 1)) * 125% - 22%), 100% 100%, 0 100%); }
+  .num:first-of-type { clip-path: none; }
+  .num-in { padding: 70px 0 20px; }
+}
+
+/* ---------------- the full file ---------------- */
+.xp { border-top-width: 5px; padding: 44px 0 54px; }
+@media (min-width: 900px) { .xp > div:first-child { position: sticky; top: 92px; align-self: start; } }
+.xp-logo { rotate: calc(var(--out) * -24deg); scale: calc(0.5 + 0.5 * var(--in, 1)); }
+.xp h3 { font-size: clamp(38px, 5.6vw, 64px); }
+.figs { list-style: none; margin: 22px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(178px, 1fr)); gap: 14px; }
+.fig { background: #fff; border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 14px 14px 12px; scale: calc(1 + var(--out) * 0.7); rotate: calc(var(--out) * -8deg); opacity: clamp(0, calc(var(--in, 1) * 2.2 - 0.2), 1); }
+.fig:nth-child(4n + 1) { background: var(--yel); }
+.fig:nth-child(4n + 2) { background: #fff; }
+.fig:nth-child(4n + 3) { background: var(--cyan); color: #fff; }
+.fig:nth-child(4n) { background: var(--red); color: #fff; }
+.fig b { display: block; font: 400 clamp(24px, 2.4vw, 31px)/1 var(--font-slab); white-space: nowrap; }
+.fig span { display: block; font: 17px/1.1 var(--font-comic); letter-spacing: 0.5px; margin-top: 7px; }
+.groups { column-gap: 18px; margin-top: 20px; }
+.g { background: #fffaf0; border: 3px solid var(--ink); padding: 0 16px 10px; translate: 0 calc(var(--out) * 70px); rotate: calc(var(--out) * 3deg); }
+.g:nth-child(even) { rotate: calc(var(--out) * -3deg); }
+.g h4 { margin: 0 -16px 12px; display: block; padding: 5px 16px 4px; }
+.g > ul:first-child { padding-top: 14px; }
+
+/* ---------------- running type ---------------- */
+.ticker { margin-top: 90px; overflow: hidden; border-block: 5px solid var(--ink); background: var(--ink); }
+.ticker > div { width: max-content; white-space: pre; font: 400 clamp(44px, 7vw, 96px)/1.15 var(--font-slab); background: var(--yel); color: var(--ink); }
+.ticker > div + div { background: var(--red); color: #fff6e2; border-top: 5px solid var(--ink); }
+
+@media (max-width: 760px) {
+  .num-in { grid-template-columns: 1fr; gap: 18px; align-content: center; }
+  .num-art { max-width: min(62vw, 34svh); justify-self: center; grid-row: 1; }
+  .num-how { font-size: 17px; margin-top: 10px; }
+  .num h3 { margin-top: 10px; }
+  .num-fig s { font-size: 24px; }
+  .figs { grid-template-columns: 1fr 1fr; }
+  .card:has(.gpa) { padding-bottom: 84px; }
+  .gpa { right: 12px; bottom: 12px; }
+  .dir.big span { font-size: clamp(11px, 3.85vw, 26px); }
+  .bubble.b1 { font-size: 15px; padding: 10px 12px; }
+  .copy { position: static; align-self: start; margin-top: 8px; }
+}
+@media print { .gow :is(.kicker, .deck, .hd, .fig, .g, .feat, .card, .ad, .dir, .m) { --in: 1 !important; } }
+
+/* ---------------- light and dark on the homepage (ThemeToggle.tsx) ---------------- */
+/* the overlay must not swallow a second click, and the dog holds still so there is never two of him */
+[data-flip]::view-transition { pointer-events: none; }
+[data-flip]::view-transition-old(root), [data-flip]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-flip] [data-mood] * { animation-play-state: paused !important; }
+
+/* ---------------- back to the plain résumé, always in reach ---------------- */
+.to-cv { display: inline-block; background: #fff1d1; color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 7px 14px; font: 20px/1.1 var(--font-comic); letter-spacing: 1px; text-decoration: none; white-space: nowrap; }
+.to-cv:hover, .to-cv:focus-visible { background: var(--ink); color: #fff1d1; }
+#intro .to-cv { position: absolute; left: 2.8vw; top: 3.7vh; z-index: 9; }
+/* it has a real height so it can never poke out above the magazine and into the comic */
+.cv-dock { position: sticky; bottom: 0; height: 64px; z-index: 46; pointer-events: none; }
+.cv-dock .to-cv { pointer-events: auto; position: absolute; left: 18px; bottom: 18px; }
+@media (max-width: 650px) {
+  .to-cv { font-size: 16px; padding: 5px 9px; }
+  #intro .to-cv { left: 4vw; top: 2.2%; }
+  .cv-dock .to-cv { left: 12px; bottom: 12px; }
+}
+@media print { .to-cv { display: none; } }

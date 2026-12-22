@@ -21,6 +21,8 @@ export interface ExperienceRole {
 export interface Experience {
   id: number;
   company: string;
+  /** Headline numbers for the magazine: value, then what it means. */
+  figures?: [string, string][];
   logo: string;
   href?: string;
   /** One line on what the company does. */

@@ -4,6 +4,7 @@ export const experiences: Experience[] = [
   {
     id: 0,
     company: "EyeSetu",
+    figures: [["3", "production apps owned"], ["70–80%", "more website traffic"], ["30–40%", "faster daily operations"], ["50%", "of patients reply on WhatsApp"]],
     logo: "/assets/eyesetu.svg",
     href: "https://eyesetu.in",
     blurb:
@@ -17,21 +18,21 @@ export const experiences: Experience[] = [
         title: "Product Engineer",
         duration: "Sep 2026 - Present",
         summary:
-          "I'm the sole engineer at EyeSetu and I own the product end to end: what gets built, how it's designed, and how it ships and runs. That covers **3** production apps (patient, optometrist, doctor), the backend and CRM, the admin platform, DevOps and the websites.",
+          "I'm the sole engineer at EyeSetu and I own the product end to end: what gets built, how it's designed, and how it ships and runs. That covers the patient, optometrist and doctor apps, the backend and CRM, the admin platform, DevOps and the websites.",
         groups: [
           {
             label: "Product",
             points: [
               "Decide what gets built: I work directly with doctors, operations and marketing, turn what they need into specs, and take every feature from idea to release.",
-              "Redesigned the patient app around one job, booking a consultation: a minimal login and fewer taps cut booking time from **2 min → 30 s**. On the websites, fixed the on-page SEO in code, which lifted traffic by **70–80%**.",
+              "Fixed the on-page SEO of the websites in code, which is where the extra traffic came from.",
             ],
           },
           {
             label: "Automation & CRM",
             points: [
-              "Built the CRM that brings every lead and patient into one journey, and automated the manual work around it, making day-to-day operations **30–40%** faster and smoother.",
+              "Built the CRM that brings every lead and patient into one journey, and automated the manual work around it.",
               "Built Partner Connect, a WhatsApp Business API and email automation that runs referral-partner follow-ups, patient referrals and status updates without anyone doing them by hand.",
-              "Set up WhatsApp follow-ups that bring patients back: about **50%** of patients reply, so retention comes from the system, not from someone remembering to call.",
+              "Set up WhatsApp follow-ups that bring patients back, so retention comes from the system, not from someone remembering to call.",
             ],
           },
           {
@@ -55,6 +56,7 @@ export const experiences: Experience[] = [
   {
     id: 1,
     company: "Newral",
+    figures: [["100,000+", "students on the platform"], ["40%", "off the cloud bill"], ["9", "services moved to AWS"], ["40%+", "better student retention"]],
     blurb: "EdTech: Competishun (JEE/NEET prep) and the Synappses creator platform.",
     logo: "/assets/newral.svg",
     location: "Noida, Uttar Pradesh · On-site",
@@ -69,13 +71,10 @@ export const experiences: Experience[] = [
           {
             label: "Competishun",
             description:
-              "EdTech platform for JEE/NEET aspirants with **100,000+** active users, served concurrently across a ~9-microservice architecture.",
+              "EdTech platform for JEE/NEET aspirants, running as a set of microservices.",
             points: [
-              "Reduced backend CPU usage from **~99% → ~25%** through SQL query optimization, Redis caching, and workload restructuring.",
-              "Rebuilt the FFmpeg-based video transcoding pipeline, cutting processing time from **6 hours → under 30 minutes**.",
-              "Cut cloud infrastructure cost by **40%** by optimizing SQL queries and consolidating cross-service network calls onto a single network path, shrinking compute footprint from **32 cores → 4**.",
-              "Led the migration of **9** microservices from GCP to AWS, improving scalability, reliability, and cost efficiency.",
-              "Rewrote the whole student flow end to end, which lifted student retention by **40%+**.",
+              "Led the migration from GCP to AWS, improving scalability, reliability, and cost efficiency.",
+              "Rewrote the whole student flow end to end, which is what kept students coming back.",
             ],
           },
           {
@@ -125,6 +124,7 @@ export const experiences: Experience[] = [
   {
     id: 2,
     company: "Unite Creatives",
+    figures: [["5,000+", "community members"], ["100+", "hackathon participants"]],
     logo: "/assets/unite-creative.jpg",
     location: "New Delhi, Delhi · Volunteer",
     duration: "Feb 2025 - Oct 2025",
@@ -132,7 +132,7 @@ export const experiences: Experience[] = [
       {
         title: "Programming Challenge Head",
         summary:
-          "Volunteer role leading the programming side of a creative community with over **5,000** members.",
+          "Volunteer role leading the programming side of a creative community.",
         groups: [
           {
             points: [
@@ -147,6 +147,7 @@ export const experiences: Experience[] = [
   {
     id: 3,
     company: "Tech Access Learning Pvt Ltd",
+    figures: [["2", "apps built: Kotlin and React Native"]],
     logo: "/assets/tech-access.jpg",
     location: "New Delhi, Delhi · On-site",
     duration: "Jul 2023 - Dec 2023",

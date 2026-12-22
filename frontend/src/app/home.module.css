@@ -1,0 +1,86 @@
+/* The plain page. One family, one column of facts, dates in the margin. Red is reserved for the way into the magazine. */
+.page {
+  --ink: #16181d;
+  --soft: #666b75;
+  --line: #e3e5e9;
+  --red: #c01f34;
+  --paper: #fff;
+  --rule: #b9bdc6;
+  --shade: #16181d1f;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+:global([data-theme="dark"]) .page {
+  --ink: #eceef2;
+  --soft: #9aa1ad;
+  --line: #2a2e36;
+  --red: #ff7382;
+  --paper: #131519;
+  --rule: #5a606c;
+  --shade: #0008;
+}
+:global(html):has(.page), :global(body):has(.page) { background: #fff; }
+:global(html[data-theme="dark"]):has(.page), :global(html[data-theme="dark"]) :global(body):has(.page) { background: #131519; }
+.sheet { max-width: 860px; position: relative; margin: 0 auto; padding: 88px 32px 72px; }
+.page a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.page a:hover { text-decoration-color: currentColor; }
+.page :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.head { display: grid; grid-template-columns: 1fr 128px; gap: 56px; align-items: start; margin-bottom: 28px; }
+.head h1 { font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
+.role { color: var(--soft); margin-top: 6px; }
+.intro { font-size: 20px; line-height: 1.5; letter-spacing: -0.005em; margin-top: 26px; max-width: 34em; text-wrap: pretty; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 24px; }
+
+.row { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 24px; }
+.sheet > section { margin-bottom: 64px; }
+.sheet h2 { font-size: 16px; font-weight: 600; }
+.title { margin-bottom: 20px; }
+.when { color: var(--soft); font-variant-numeric: tabular-nums; }
+.row h3 { font-size: 16px; font-weight: 600; }
+.row p { max-width: 64ch; text-wrap: pretty; }
+.sub { color: var(--soft); }
+article.row { margin-bottom: 40px; }
+article.row:last-child { margin-bottom: 0; }
+article.row p + p { margin-top: 8px; }
+article.row h3 + p { margin-top: 0; }
+.row ul { margin: 14px 0; max-width: 64ch; }
+.row li { position: relative; padding-left: 18px; margin-top: 8px; text-wrap: pretty; }
+.row li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 8px; height: 1px; background: var(--soft); }
+.list > * + * { margin-top: 22px; }
+div.row + div.row { margin-top: 16px; }
+
+.results { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.results th, .results td { text-align: left; font-weight: 400; padding: 9px 16px 9px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.results thead th, .results thead td { color: var(--soft); padding-top: 0; }
+.results tbody th span { color: var(--soft); margin-left: 6px; }
+.results b { font-weight: 600; }
+.results td:last-child { width: 30%; padding-right: 0; }
+.bar { display: block; height: 6px; background: var(--line); }
+.bar i { display: block; height: 100%; background: var(--ink); }
+
+.skills > div { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; }
+.skills > div + div { margin-top: 6px; }
+.skills dt { color: var(--soft); }
+.foot { border-top: 1px solid var(--line); padding-top: 28px; }
+
+@media (max-width: 720px) {
+  .sheet { padding: 44px 20px 56px; }
+  .head { grid-template-columns: 1fr; gap: 36px; margin-bottom: 20px; }
+  .head h1 { font-size: 28px; }
+  .intro { font-size: 18px; }
+  .links { gap: 10px 20px; }
+  .row { grid-template-columns: 1fr; gap: 6px; }
+  .sheet > section { margin-bottom: 52px; }
+  .sheet h2 { font-size: 20px; margin: 0 0 8px; }
+  .results th, .results td { padding-right: 10px; }
+  .results tbody th { white-space: normal; }
+  .results tbody th span { display: block; margin: 0; }
+  .results td:last-child { width: 18%; }
+  .skills > div { grid-template-columns: 1fr; gap: 0; }
+  .skills > div + div { margin-top: 12px; }
+}
+@media print { .head { grid-template-columns: 1fr; } .head > :last-child { display: none; } .sheet { padding: 0; } }

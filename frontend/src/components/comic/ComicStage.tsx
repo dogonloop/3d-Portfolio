@@ -82,14 +82,19 @@ export default function ComicStage() {
       const book = intro.querySelector<HTMLElement>(".cc-book");
       const wrap = intro.querySelector<HTMLElement>("#pagewrap");
       const FIRST = [0, 0, 740, 1110] as const; // a 2:3 slice of the page, same shape as the cover
+      // measured against #intro, because the newsstand sits above it on the page
+      const bookBox = () => {
+        const b = book!.getBoundingClientRect(), o = intro.getBoundingClientRect();
+        return { left: b.left - o.left, right: b.right - o.left, top: b.top - o.top, bottom: b.bottom - o.top, width: b.width, height: b.height };
+      };
       const inBook = (axis: "s" | "x" | "y") => () => {
-        const r = book!.getBoundingClientRect();
+        const r = bookBox();
         const [x, y, w, h] = FIRST;
         const s = Math.min(r.width / w, r.height / h);
         return axis === "s" ? s : axis === "x" ? r.left + r.width / 2 - (x + w / 2) * s : r.top + r.height / 2 - (y + h / 2) * s;
       };
       const bookClip = () => {
-        const r = book!.getBoundingClientRect();
+        const r = bookBox();
         return `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px)`;
       };
       intro.classList.add("live");
@@ -125,7 +130,7 @@ export default function ComicStage() {
       // then the reader dives from the first page into the first panel
       tl.fromTo(wrap, { clipPath: bookClip }, { clipPath: bookClip, duration: 0.01 })
         .fromTo(page, { scale: inBook("s"), x: inBook("x"), y: inBook("y") }, { scale: inBook("s"), x: inBook("x"), y: inBook("y"), duration: 0.01 }, "<")
-        .to(".cc-hint, .press-byline, .cc-open", { autoAlpha: 0, duration: 0.24 })
+        .to(".cc-hint, .cc-open", { autoAlpha: 0, duration: 0.24 })
         .to("#ccover", { rotation: 0, duration: 0.52, ease: "power2.out" }, "<")
         .fromTo(wrap, { opacity: 0 }, { opacity: 1, duration: 0.06 })
         .to(".press-clouds", { yPercent: 100, duration: 1.6 }, "<")
@@ -325,7 +330,7 @@ export default function ComicStage() {
       const time = index === 0 ? 0 : Math.min(reel.duration(), stops[index] + (index === 6 ? 4.6 : 1.2));
       const y = st.start + (st.end - st.start) * time / reel.duration();
       // Animate only the page turn. A cross-chapter jump must not flash all the intermediate panels.
-      if (window.scrollY < 5 && index === 1) {
+      if (window.scrollY < st.start + 5 && index === 1) {
         const position={ y:window.scrollY };
         travel = gsap.to(position, {
           y, duration: 1.35, ease: "power1.inOut", onUpdate: () => jumpTo(position.y),

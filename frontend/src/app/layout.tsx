@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Bangers, Geist, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import { Geist, IBM_Plex_Mono } from "next/font/google";
 import { ToastContainer } from "react-toastify";
 import ThemeProvider from "@/components/theme/ThemeProvider";
 import { site } from "@/content/site";
@@ -8,22 +8,20 @@ import "./globals.css";
 import "./comic.css";
 import "./press.css";
 import "./dog.css";
+import "./motion.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  preload: false,
   subsets: ["latin"],
 });
 
 const display = IBM_Plex_Mono({
   variable: "--font-serif",
+  preload: false,
   weight: ["500", "600", "700"],
   subsets: ["latin"],
 });
-
-// Comic magazine type: a slab masthead, comic lettering, and a newsprint serif for reading.
-const slab = Alfa_Slab_One({ variable: "--font-slab", weight: "400", subsets: ["latin"] });
-const comic = Bangers({ variable: "--font-comic", weight: "400", subsets: ["latin"] });
-const news = Newsreader({ variable: "--font-news", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const viewport: Viewport = {
   themeColor: [
@@ -130,14 +128,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${display.variable} ${slab.variable} ${comic.variable} ${news.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${display.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-text">
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="light"
-          forcedTheme="light"
-          enableSystem={false}
+          defaultTheme="system"
+          disableTransitionOnChange
         >
           {children}
           <ToastContainer position="bottom-right" theme="dark" />

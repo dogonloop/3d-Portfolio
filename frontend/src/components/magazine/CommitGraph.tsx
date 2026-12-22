@@ -1,6 +1,5 @@
 import type { Contributions } from "@/lib/github";
 import { site } from "@/content/site";
-import InView from "./InView";
 
 const LEVEL_FILL = ["#e6dcc0", "#f7dc8a", "#f6c445", "#f08a3b", "#d7263d"];
 const CELL = 13;
@@ -34,7 +33,7 @@ export default function CommitGraph({ data }: { data: Contributions }) {
       <div className="kicker">PAGE 03 · THE GRIND</div>
       <h2 className="hd">Commit History</h2>
       <p className="deck">What &ldquo;never logged off&rdquo; looks like, straight from GitHub. Updated every few hours.</p>
-      <InView className="grind">
+      <div className="grind">
         <div className="grind-head">
           <span className="grind-total">{data.total.toLocaleString("en-IN")}</span>
           <span className="grind-label">
@@ -67,7 +66,6 @@ export default function CommitGraph({ data }: { data: Contributions }) {
                 fill={LEVEL_FILL[c.level] ?? LEVEL_FILL[0]}
                 stroke="#17130f"
                 strokeWidth={c.level ? 1.5 : 0.6}
-                style={{ ["--c" as string]: c.col }}
               >
                 <title>{`${c.count === 0 ? "No" : c.count} contribution${c.count === 1 ? "" : "s"} on ${fmt(c.date)}`}</title>
               </rect>
@@ -106,7 +104,7 @@ export default function CommitGraph({ data }: { data: Contributions }) {
           ))}
           MORE
         </div>
-      </InView>
+      </div>
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { getPosts, formatDate } from "@/lib/posts";
 import LinkedData, { author } from "@/components/magazine/LinkedData";
 import { blogArt } from "@/content/blogArt";
 import ComicDefs from "@/components/comic/ComicDefs";
+import { gow } from "@/app/fonts";
 import { MagHead, Colophon } from "@/components/magazine/MagChrome";
 
 const blogDescription = `Writing from ${site.name} on backend systems, distributed architectures, cloud infrastructure, and building products from 0 to 1.`;
@@ -52,7 +53,7 @@ export default async function BlogPage({
   const data = await getPosts(page, PER_PAGE);
 
   return (
-    <div className="gow">
+    <div className={gow}>
       <LinkedData value={{ "@type": "Blog", name: "From The Blog", url: site.url + "/blog", author }} />
       <ComicDefs portrait={false} />
       <div className="wrap">
