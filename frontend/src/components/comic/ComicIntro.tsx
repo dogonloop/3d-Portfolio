@@ -63,7 +63,7 @@ export default function ComicIntro() {
                 <br />
                 who never logged off.
               </p>
-              <DogSeal id="seal-inside" className="cc-inside-seal" top="A DOG WITH" bottom="HEADPHONES PRODUCTION" />
+              <DogSeal id="seal-inside" className="cc-inside-seal" top="A DOG ON LOOP" bottom="PRODUCTION" />
               <span className="cc-inside-small">
                 Inspired by Madvillain&apos;s All Caps · MF DOOM &amp; Madlib
                 <br />

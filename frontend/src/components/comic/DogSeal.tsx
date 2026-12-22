@@ -5,8 +5,8 @@
 export default function DogSeal({
   id,
   className,
-  top = "APPROVED BY THE DOG WITH",
-  bottom = "HEADPHONES AUTHORITY",
+  top = "APPROVED BY",
+  bottom = "DOG ON LOOP",
 }: {
   id: string;
   className?: string;
