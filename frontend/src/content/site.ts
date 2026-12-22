@@ -1,6 +1,6 @@
 export const site = {
   name: "Sahiljeet Singh Kalsi",
-  alternateNames: ["Sahiljeet Singh", "Sahiljeet"],
+  alternateNames: ["Sahiljeet Singh", "Sahiljeet", "Dog on Loop"],
   role: "Product Engineer",
   discipline: "Full-stack",
   experienceYears: "1.5+ years",
@@ -26,25 +26,23 @@ export const site = {
   ],
   openTo:
     "Happy to talk about backend performance, product engineering, or a problem you're stuck on.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ghostofweb.com",
+  url: "https://dogonloop.com",
   email: "sahiljeetsinghkalsi@gmail.com",
   resumeUrl: "/resume.pdf",
   /** Link preview card. Keep the image under 300KB: WhatsApp drops heavy ones and shows the favicon instead. */
   share: {
-    image: "/share/ghost-dog.jpg",
-    /** Silent loop for apps that play previews (iMessage, Discord). Its first frame matches the image. */
-    video: "/share/ghost-dog.mp4",
+    image: "/share/dog-on-loop.jpg",
     width: 1200,
     height: 630,
     type: "image/jpeg",
-    alt: "Ghost of Web: a 3D dog in headphones smashing through a comic page",
+    alt: "Dog on Loop by Sahiljeet Singh Kalsi, with a yellow dog wearing black sunglasses",
   },
   socials: {
-    github: "https://github.com/ghostofweb",
+    github: "https://github.com/dogonloop",
     instagram: "https://www.instagram.com/sahiljeet_kk/",
     linkedin: "https://www.linkedin.com/in/sahiljeet-singh/",
-    twitter: "https://x.com/ghostofweb",
-    twitterHandle: "@ghostofweb",
+    twitter: "https://x.com/dogonloop",
+    twitterHandle: "@dogonloop",
     cal: "https://cal.com/syntaxpath",
   },
 };

@@ -53,7 +53,7 @@ export async function generateMetadata({
       title: blog.title,
       description,
       images: [ogImageUrl],
-      creator: site.socials.twitterHandle || "@ghostofweb",
+      creator: site.socials.twitterHandle || "@dogonloop",
     },
   };
 }

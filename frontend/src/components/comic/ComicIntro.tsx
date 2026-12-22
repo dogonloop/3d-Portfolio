@@ -34,9 +34,9 @@ export default function ComicIntro() {
             <div id="ccover">
               <div className="cc-top">
                 <div className="cc-title">
-                  Ghost
+                  Dog
                   <br />
-                  Of Web
+                  on Loop
                 </div>
                 <div className="cc-no">
                   No.<b>1</b>DEC 2026

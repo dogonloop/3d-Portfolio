@@ -35,11 +35,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role} | Ghost of Web`,
+    default: `${site.name} — ${site.role} | Dog on Loop`,
     template: `%s | ${site.name}`,
   },
   description: site.bio,
-  applicationName: "Ghost of Web",
+  applicationName: "Dog on Loop",
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: `${site.name} — ${site.role}`,
     description: site.bio,
     url: site.url,
-    siteName: "Ghost of Web",
+    siteName: "Dog on Loop",
     locale: "en_US",
     type: "website",
     images: [
@@ -81,23 +81,13 @@ export const metadata: Metadata = {
         type: site.share.type,
       },
     ],
-    // Next resolves og:image against metadataBase but not og:video, so this one must be absolute.
-    videos: [
-      {
-        url: site.url + site.share.video,
-        secureUrl: site.url + site.share.video,
-        width: site.share.width,
-        height: site.share.height,
-        type: "video/mp4",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.role}`,
     description: site.bio,
     images: [{ url: site.share.image, alt: site.share.alt }],
-    creator: site.socials.twitterHandle || "@ghostofweb",
+    creator: site.socials.twitterHandle || "@dogonloop",
   },
   robots: {
     index: true,

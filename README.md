@@ -1,9 +1,9 @@
-# Ghost of Web
+# Dog on Loop
 
-[Portfolio](https://ghostofweb.com/) · [Résumé](https://ghostofweb.com/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sahiljeet-singh/) · [Instagram](https://www.instagram.com/sahiljeet_kk/)
+[Portfolio](https://dogonloop.com/) · [Résumé](https://dogonloop.com/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/sahiljeet-singh/) · [Instagram](https://www.instagram.com/sahiljeet_kk/)
 
-A magazine-style portfolio by [Sahiljeet Singh Kalsi](https://ghostofweb.com/). The Next.js site lives in [frontend](frontend/).
+A magazine-style portfolio by [Sahiljeet Singh Kalsi](https://dogonloop.com/). The Next.js site lives in [frontend](frontend/).
 
 ## Projects
 
-[Make Video Small](https://makevideosmall.ghostofweb.com/) · [CipherSprint](https://ciphersprint.ghostofweb.com/) · [Gaberina](https://gaberina.ghostofweb.com/) · [SEOMAXXING](https://seomaxxing.ghostofweb.com/)
+[Make Video Small](https://makevideosmall.dogonloop.com/) · [CipherSprint](https://ciphersprint.dogonloop.com/) · [Gaberina](https://gaberina.dogonloop.com/) · [SEOMAXXING](https://seomaxxing.dogonloop.com/)

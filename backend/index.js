@@ -15,7 +15,7 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["https://ghostofweb.com", "https://ghostofweb.vercel.app", "http://localhost:5173", "http://localhost:3001"],
+    origin: ["https://dogonloop.com", "https://ghostofweb.com", "https://ghostofweb.vercel.app", "http://localhost:5173", "http://localhost:3001"],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
@@ -45,7 +45,7 @@ app.use(async (req, res, next) => {
 
 app.get("/", (req, res) => {
     res.setHeader('Cache-Control', 's-maxage=86400');
-    res.send("GhostOfWeb Backend is Active 🚀");
+    res.send("Dog on Loop Backend is Active 🚀");
 });
 
 

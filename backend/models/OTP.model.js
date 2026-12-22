@@ -22,7 +22,7 @@ OTPSchema.pre("save", async function(next) {
     if (this.isNew) {
         await sendEmail({
             email: this.email,
-            subject: "Verification Code - GhostOfWeb",
+            subject: "Verification Code - Dog on Loop",
             message: `Your verification code is: ${this.otp}. It expires in 5 minutes.`
         });
     }

@@ -10,7 +10,7 @@ const sendEmail = async (options) => {
   });
 
   const mailOptions = {
-    from: `"GhostOfWeb" <${process.env.GMAIL}>`, 
+    from: `"Dog on Loop" <${process.env.GMAIL}>`,
     to: options.email,
     subject: options.subject,
     text: options.message,

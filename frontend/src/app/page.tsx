@@ -35,7 +35,7 @@ export default async function Home() {
       <LinkedData value={{
         "@type": "WebSite",
         "@id": site.url + "/#website",
-        name: "Ghost of Web",
+        name: "Dog on Loop",
         url: site.url + "/",
         author: { "@id": author["@id"] },
       }} />
@@ -44,7 +44,7 @@ export default async function Home() {
         <header className={s.head}>
           <div>
             <h1>{site.name}</h1>
-            <p className={s.role}>Product engineer in New Delhi</p>
+            <p className={s.role}>Product engineer in New Delhi · Dog on Loop</p>
             <p className={s.intro}>
               I&apos;m the sole engineer at <a href={site.now.href} target="_blank" rel="noreferrer">EyeSetu</a>, where I own
               three production apps, the backend, the CRM and the servers they run on. Before that I worked on

@@ -7,7 +7,7 @@ export function MagHead() {
   return (
     <header className="mag-head">
       <Link href="/magazine" className="logo">
-        Ghost Of Web
+        Dog on Loop
       </Link>
       <nav aria-label="Site">
         <Link href="/">HOME</Link>

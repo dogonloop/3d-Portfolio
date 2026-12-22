@@ -9,7 +9,7 @@
           "value": "ghostofweb.vercel.app"
         }
       ],
-      "destination": "https://ghostofweb.com/",
+      "destination": "https://dogonloop.com/",
       "statusCode": 301
     },
     {
@@ -20,7 +20,73 @@
           "value": "ghostofweb.vercel.app"
         }
       ],
-      "destination": "https://ghostofweb.com/:path",
+      "destination": "https://dogonloop.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "ghostofweb.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!googledf16a0141db9d589[.]html$).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "ghostofweb.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ghostofweb.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!googledf16a0141db9d589[.]html$).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.ghostofweb.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/:path",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.dogonloop.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path((?!googledf16a0141db9d589[.]html$).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.dogonloop.com"
+        }
+      ],
+      "destination": "https://dogonloop.com/:path",
       "statusCode": 301
     }
   ]

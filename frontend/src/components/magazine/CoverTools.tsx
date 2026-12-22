@@ -119,10 +119,10 @@ export default function CoverTools() {
     ctx.drawImage(c, 0, 0);
     ctx.fillStyle = "#d7263d";
     ctx.font = `${Math.round(18 * (window.devicePixelRatio || 1))}px sans-serif`;
-    ctx.fillText("Doodled on Ghost Of Web, No. 01", 16, out.height - 16);
+    ctx.fillText("Doodled on Dog on Loop, No. 01", 16, out.height - 16);
     const a = document.createElement("a");
     a.href = out.toDataURL("image/png");
-    a.download = "ghost-of-web-doodle.png";
+    a.download = "dog-on-loop-doodle.png";
     a.click();
   };
 

@@ -156,7 +156,7 @@ const Dashboard = () => {
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.2)]">
               <span className="text-black font-bold text-lg">G</span>
             </div>
-            <span className="font-bold text-lg tracking-tight">GhostOfWeb</span>
+            <span className="font-bold text-lg tracking-tight">Dog on Loop</span>
         </div>
         <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -186,7 +186,7 @@ const Dashboard = () => {
             <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(255,255,255,0.2)]">
               <span className="text-black font-bold text-lg">G</span>
             </div>
-            <span className="font-bold text-lg tracking-tight">GhostOfWeb</span>
+            <span className="font-bold text-lg tracking-tight">Dog on Loop</span>
           </div>
 
           <nav className="space-y-1 mt-4 md:mt-0">

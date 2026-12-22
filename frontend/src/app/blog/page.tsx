@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: `Blog | ${site.name}`,
     description: blogDescription,
     images: [{ url: site.share.image, alt: site.share.alt }],
-    creator: site.socials.twitterHandle || "@ghostofweb",
+    creator: site.socials.twitterHandle || "@dogonloop",
   },
 };
 

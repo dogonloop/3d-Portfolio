@@ -55,9 +55,9 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
       <div className="wrap" id="cover">
         <header className="mast">
           <div className="mast-title">
-            Ghost{" "}
+            Dog{" "}
             <br />
-            Of Web
+            on Loop
           </div>
           <div className="mast-side">
             <DogSeal id="seal-mast" className="mast-seal" />
@@ -75,7 +75,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
         <div className="spread">
           <div className="lines">
             <p>
-              <span>THE GHOST WHO SHIPS</span>
+              <span>THE DOG ON LOOP</span>
               <small>Sole engineer at EyeSetu, owning the whole product, end to end.</small>
             </p>
             <p>
@@ -358,7 +358,7 @@ export default function Magazine({ posts, grind }: { posts: Post[] | null; grind
             </a>
             <a className="dir" href={site.socials.github} target="_blank" rel="noreferrer">
               <small>GITHUB ↗</small>
-              <span>github.com/ghostofweb</span>
+              <span>github.com/dogonloop</span>
               <em>The code behind the side quests.</em>
             </a>
             <a className="dir" href={site.socials.twitter} target="_blank" rel="noreferrer">

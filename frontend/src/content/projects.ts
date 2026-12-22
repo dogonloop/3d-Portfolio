@@ -7,8 +7,8 @@ export const ownProjects: Project[] = [
     desc: "A launch checklist for search engines and AI crawlers, built as a CLI and MCP server.",
     summary:
       "I wanted my coding agent to catch the things I forget on deploy day. Give it a build or a public URL and it checks what crawlers can read, flags the exact pages that need work and leaves the judgment calls to you.",
-    href: "https://seomaxxing.ghostofweb.com/",
-    repository: "https://github.com/ghostofweb/SEOMAXXING",
+    href: "https://seomaxxing.dogonloop.com/",
+    repository: "https://github.com/dogonloop/SEOMAXXING",
     logo: "/projects/seomaxxing/mark.svg",
     cover: "/projects/seomaxxing/cover.png",
     tags: [
@@ -40,7 +40,7 @@ export const ownProjects: Project[] = [
     desc: "A desktop app for high-efficiency video compression, providing a clean interface over FFmpeg and Av1an.",
     summary:
       "Make Video Small wraps local AV1 encoding in a desktop app so shrinking video doesn't mean learning FFmpeg flags. It batches an entire folder, reads your own CPU and GPU to propose a sensible preset, previews the result against the source before committing to a real encode, and never uploads a single file.",
-    href: "https://makevideosmall.ghostofweb.com/",
+    href: "https://makevideosmall.dogonloop.com/",
     logo: "/assets/project-logo6.png",
     cover: "/projects/makevideosmall/cover.png",
     tags: [
@@ -97,7 +97,7 @@ export const ownProjects: Project[] = [
     desc: "An interactive typing speed test with live 1v1 races, weak-key heatmaps, and replays.",
     summary:
       "CipherSprint is a typing test that decodes as you type, in its own amber-on-graphite Cipher theme. It has live 1v1 races with ghost carets, quick match and custom lobbies, a command palette, 51 themes, keystroke-level replays, keyboard heatmaps, friends and DMs, leaderboards, 8 languages, and an installable offline-ready PWA.",
-    href: "https://ciphersprint.ghostofweb.com/",
+    href: "https://ciphersprint.dogonloop.com/",
     logo: "/assets/project-logo1.svg",
     cover: "/projects/ciphersprint/cover.png",
     tags: [
@@ -247,7 +247,7 @@ export const ownProjects: Project[] = [
     desc: "A luxury fragrance e-commerce site built around cinematic, scroll-driven storytelling.",
     summary:
       "Gaberina is a Maison de Parfum concept built as a full e-commerce platform: a cinematic, scroll-driven homepage that opens on a macro shot of the flacon, a signature fragrance collection, and secure login, payments, and a dynamic admin panel behind the scenes.",
-    href: "https://gaberina.ghostofweb.com/",
+    href: "https://gaberina.dogonloop.com/",
     logo: "/assets/project-logo3.png",
     cover: "/projects/gaberina/cover.png",
     shareImage: "/share/gaberina.jpg",

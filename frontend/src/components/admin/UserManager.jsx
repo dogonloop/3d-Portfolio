@@ -246,7 +246,7 @@ const EnrollmentRitual = ({ onClose, onSuccess }) => {
                                 <div className="space-y-1">
                                     <label className="text-xs text-zinc-400 font-medium ml-1 flex items-center gap-2"><Mail className="w-3 h-3"/> Communication Link</label>
                                     <div className="flex gap-2">
-                                        <input name="email" type="email" required placeholder="agent@ghostofweb.com" disabled={otpSent} className="w-full bg-zinc-900/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:ring-1 focus:ring-white/20 outline-none placeholder:text-zinc-700 disabled:opacity-50 min-w-0" onChange={handleChange} />
+                                        <input name="email" type="email" required placeholder="agent@dogonloop.com" disabled={otpSent} className="w-full bg-zinc-900/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:ring-1 focus:ring-white/20 outline-none placeholder:text-zinc-700 disabled:opacity-50 min-w-0" onChange={handleChange} />
                                         {!otpSent && (
                                             <button type="button" onClick={handleSendOTP} disabled={sendingOtp || !formData.email} className="shrink-0 bg-white/10 hover:bg-white/20 text-white px-4 rounded-lg text-xs font-bold transition-colors whitespace-nowrap border border-white/5 disabled:opacity-50">
                                                 {sendingOtp ? <Loader2 className="w-4 h-4 animate-spin"/> : "Get Code"}

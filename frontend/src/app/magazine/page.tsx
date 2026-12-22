@@ -7,7 +7,7 @@ import { getPosts } from "@/lib/posts";
 import { getContributions } from "@/lib/github";
 import { site } from "@/content/site";
 
-const title = "Ghost of Web, the magazine";
+const title = "Dog on Loop, the magazine";
 const description = "Sahiljeet Singh Kalsi's career as a comic book: seven chapters and a dog with headphones.";
 
 export const metadata: Metadata = {

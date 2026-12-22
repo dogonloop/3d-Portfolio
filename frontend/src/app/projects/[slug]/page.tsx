@@ -50,7 +50,7 @@ export async function generateMetadata({
       title: `${project.title} | ${site.name}`,
       description: project.desc,
       images: [coverImage],
-      creator: site.socials.twitterHandle || "@ghostofweb",
+      creator: site.socials.twitterHandle || "@dogonloop",
     },
   };
 }
