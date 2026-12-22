@@ -63,12 +63,12 @@
   perspective: 2400px; perspective-origin: 50% 50%;
 }
 .cc-flip { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 0% 50%; }
-#ccover, .cc-inside {
+.cc-cover, .cc-inside {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   border: 6px solid var(--ink); overflow: hidden;
 }
-#ccover {
-  display: flex; flex-direction: column; box-shadow: 18px 18px 0 rgba(0, 0, 0, 0.55);
+.cc-cover {
+  display: flex; flex-direction: column;
   background: repeating-conic-gradient(from 0deg at 50% 52%, #f6c445 0 9deg, #f39a2e 9deg 18deg);
 }
 .cc-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1)); opacity: 0; pointer-events: none; }

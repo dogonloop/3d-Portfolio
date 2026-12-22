@@ -49,7 +49,7 @@
   box-shadow: 3px 3px 0 #f8e6ad, 5px 5px 0 #34221b, 8px 8px 0 #ffe9b8,
               11px 11px 0 var(--ink), 19px 21px 0 #11131480, 25px 30px 40px #13162345;
 }
-#ccover::after {
+.cc-cover::after {
   position: absolute; content: ""; width: 4%; inset: 0 auto 0 0; pointer-events: none;
   background: linear-gradient(90deg,#130e0a44, #fff2 60%, #29120c44 72%, transparent 78%);
 }

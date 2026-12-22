@@ -1,6 +1,7 @@
 import { COMIC_PAGE } from "./comicPage";
 import Link from "next/link";
 import DogSeal from "./DogSeal";
+import ComicCover from "./ComicCover";
 import ComicStage from "./ComicStage";
 import PressScenery from "./PressScenery";
 import SmashOverlay from "@/components/dog/SmashOverlay";
@@ -31,31 +32,7 @@ export default function ComicIntro() {
         <SmashOverlay />
         <div className="cc-book">
           <div className="cc-flip">
-            <div id="ccover">
-              <div className="cc-top">
-                <div className="cc-title">
-                  Dog
-                  <br />
-                  on Loop
-                </div>
-                <div className="cc-no">
-                  No.<b>1</b>DEC 2026
-                  <br />
-                  ₹0
-                </div>
-              </div>
-              <div className="cc-art">
-                <DogSeal id="seal-cover" className="cc-seal" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/comic/me.svg" width="685" height="715" fetchPriority="high" alt="Comic portrait of Sahiljeet Singh Kalsi" />
-                <div className="cc-burst"><span>The origin<br/>story!</span></div>
-              </div>
-              <div className="cc-bottom">
-                STARRING <b>SAHILJEET SINGH KALSI</b> · PRODUCT ENGINEER
-              </div>
-              <button className="cc-open" type="button" data-advance aria-label="Open the comic" />
-              <div className="cc-shade" aria-hidden="true" />
-            </div>
+            <ComicCover />
             <div className="cc-inside" aria-hidden="true">
               <span className="cc-inside-kicker">INSIDE COVER · No. 1</span>
               <p>

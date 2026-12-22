@@ -29,6 +29,21 @@
 .page a:hover { text-decoration-color: currentColor; }
 .page :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
+.cover {
+  --ink: #17130f;
+  --red: #d7263d;
+  --yel: #f6c445;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 600px;
+  height: 900px;
+  container-type: inline-size;
+  color: var(--ink);
+  transform-origin: 0 0;
+  transform: scale(calc(var(--preview-width) / 600));
+}
+.cover :global(.comic) { font-family: var(--font-comic), Impact, sans-serif; }
+
 .head { display: grid; grid-template-columns: 1fr 128px; gap: 56px; align-items: start; margin-bottom: 28px; }
 .head h1 { font-size: 32px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; }
 .role { color: var(--soft); margin-top: 6px; }

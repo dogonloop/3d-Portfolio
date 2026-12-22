@@ -1,6 +1,9 @@
 import type { Viewport } from "next";
 import Link from "next/link";
 import LinkedData, { author } from "@/components/magazine/LinkedData";
+import ComicCover from "@/components/comic/ComicCover";
+import ComicDefs from "@/components/comic/ComicDefs";
+import { coverFonts } from "./fonts";
 import MagazineDoor from "@/components/home/MagazineDoor";
 import DogWalk from "@/components/home/DogWalk";
 import ThemeToggle from "@/components/home/ThemeToggle";
@@ -59,7 +62,12 @@ export default async function Home() {
               <a href={site.socials.twitter} target="_blank" rel="noreferrer">X</a>
             </nav>
           </div>
-          <MagazineDoor />
+          <MagazineDoor>
+            <div className={coverFonts + " " + s.cover}>
+              <ComicDefs portrait={false} />
+              <ComicCover preview />
+            </div>
+          </MagazineDoor>
         </header>
         <ThemeToggle />
         <DogWalk />

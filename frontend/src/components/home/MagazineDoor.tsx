@@ -9,7 +9,7 @@ import s from "./home.module.css";
 const MOVED = new Set(["intro", "issue", "cover", "grind", "story", "file", "features", "columns", "report", "classifieds", "letters", "seomaxxing", "make-video-small", "ciphersprint", "gaberina"]);
 
 /** The way into the magazine: a small copy of the cover. */
-export default function MagazineDoor() {
+export default function MagazineDoor({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   useEffect(() => {
     const hash = window.location.hash.slice(1);
@@ -20,8 +20,7 @@ export default function MagazineDoor() {
   const forget = () => { try { sessionStorage.removeItem("gow:return"); } catch { /* storage blocked: nothing to forget */ } };
   return (
     <Link href="/magazine" className={s.door} onClick={forget}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/comic/cover.webp" width={600} height={900} alt="" />
+      <div className={s.preview} aria-hidden="true">{children}</div>
       <span>Read the magazine version</span>
     </Link>
   );
