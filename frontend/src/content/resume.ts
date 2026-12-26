@@ -28,12 +28,12 @@ export const jobs: Job[] = [
       "NABH-accredited eye care: home tests, teleconsults and eye camps. I'm the only engineer. I decide what gets built with doctors, operations and marketing, then design it, ship it and run it.",
     points: [
       "Redesigned the patient app around one job, booking a consultation, and cut it from two minutes to thirty seconds.",
-      "Built the CRM that carries every lead and patient through one journey, which made daily operations 30–40% faster.",
+      "Built a CRM that carries every lead and patient through one journey, from first call to follow-up. The team is testing it before launch.",
       "Automated follow-ups and partner referrals over the WhatsApp Business API. About half of patients reply.",
       "Fixed on-page SEO in code across the websites and raised traffic by 70–80%.",
-      "Own payments, AWS, Jenkins CI/CD, and Play Store and App Store releases for the patient, optometrist and doctor apps.",
+      "Own payments, the production servers, Jenkins CI/CD, and Play Store and App Store releases for the patient, optometrist and doctor apps.",
     ],
-    stack: "Node.js, React, Flutter, MongoDB, Redis, AWS",
+    stack: "Node.js, React, Flutter, MongoDB, Docker, Jenkins",
   },
   {
     company: "Newral",

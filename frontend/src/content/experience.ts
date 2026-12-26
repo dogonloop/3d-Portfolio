@@ -4,7 +4,7 @@ export const experiences: Experience[] = [
   {
     id: 0,
     company: "EyeSetu",
-    figures: [["3", "production apps owned"], ["70–80%", "more website traffic"], ["30–40%", "faster daily operations"], ["50%", "of patients reply on WhatsApp"]],
+    figures: [["3", "production apps owned"], ["70–80%", "more website traffic"], ["700+", "backend tests, up from zero"], ["50%", "of patients reply on WhatsApp"]],
     logo: "/assets/eyesetu.svg",
     href: "https://eyesetu.in",
     blurb:
@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
     location: "New Delhi · On-site",
     duration: "Sep 2026 - Present",
     current: true,
-    stack: ["MongoDB", "Express", "React", "Node.js", "Flutter", "Redis", "AWS", "Jenkins", "WhatsApp Business API"],
+    stack: ["MongoDB", "Express", "React", "Node.js", "Flutter", "Docker", "Jenkins", "WhatsApp Business API"],
     roles: [
       {
         title: "Product Engineer",
@@ -30,7 +30,7 @@ export const experiences: Experience[] = [
           {
             label: "Automation & CRM",
             points: [
-              "Built the CRM that brings every lead and patient into one journey, and automated the manual work around it.",
+              "Built a CRM that brings every lead and patient into one journey and automates the manual work around it. The team is testing it before launch.",
               "Built Partner Connect, a WhatsApp Business API and email automation that runs referral-partner follow-ups, patient referrals and status updates without anyone doing them by hand.",
               "Set up WhatsApp follow-ups that bring patients back, so retention comes from the system, not from someone remembering to call.",
             ],
@@ -38,8 +38,8 @@ export const experiences: Experience[] = [
           {
             label: "Engineering & DevOps",
             points: [
-              "Built the platform on the MERN stack (MongoDB, Express, React, Node.js) with Flutter apps, designed to scale from day one with Redis caching and a clean, maintainable codebase.",
-              "Run DevOps on AWS: CI/CD with Jenkins, builds, environments and production deployments, plus Play Store and App Store releases, including forced updates.",
+              "Own the platform, built on the MERN stack (MongoDB, Express, React, Node.js) with Flutter apps, and took the backend from no automated tests to more than 700.",
+              "Run DevOps on our own Linux server: Docker, CI/CD with Jenkins, builds, environments and production deployments, plus Play Store and App Store releases, including forced updates.",
             ],
           },
           {
